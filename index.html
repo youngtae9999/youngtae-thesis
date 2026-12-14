@@ -1,686 +1,4601 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="고영태의 석사학위논문 연구 홈페이지">
-  <meta name="theme-color" content="#f7f5f0">
-  <title>고영태 | Thesis Website</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c1a'/%3E%3Cpath d='M17 17h30v7H35v23h-7V24H17z' fill='%23f7f5f0'/%3E%3Ccircle cx='45' cy='44' r='5' fill='%23905f3c'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --paper: #f7f5f0;
-      --paper-deep: #efebe3;
-      --ink: #1d1c1a;
-      --muted: #716d67;
-      --faint: #aaa49b;
-      --line: #d8d2c8;
-      --accent: #905f3c;
-      --accent-soft: #e8ded1;
-      --max: 1180px;
-      --serif: "Noto Serif KR", "Batang", "Times New Roman", serif;
-      --sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    ::selection { color: var(--ink); background: var(--accent-soft); }
-
-    .progress {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 3px;
-      background: var(--accent);
-      transition: width .08s linear;
-    }
-
-    .site-header {
-      position: sticky;
-      z-index: 90;
-      top: 0;
-      border-bottom: 1px solid rgba(216, 210, 200, .88);
-      background: rgba(247, 245, 240, .9);
-      backdrop-filter: blur(14px);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(calc(100% - 48px), var(--max));
-      min-height: 78px;
-      margin: 0 auto;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .brand-mark {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      color: var(--paper);
-      background: var(--ink);
-      font-family: var(--serif);
-      font-size: .95rem;
-    }
-    .nav-links { display: flex; align-items: center; gap: 30px; }
-    .nav-links a {
-      position: relative;
-      color: var(--muted);
-      font-size: .92rem;
-      font-weight: 600;
-      transition: color .2s ease;
-    }
-    .nav-links a::after {
-      position: absolute;
-      right: 0;
-      bottom: -11px;
-      left: 0;
-      height: 1px;
-      content: "";
-      background: var(--accent);
-      transform: scaleX(0);
-      transition: transform .2s ease;
-    }
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--ink); }
-    .nav-links a.active::after { transform: scaleX(1); }
-    .menu-button {
-      display: none;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      background: transparent;
-      cursor: pointer;
-    }
-    .menu-button span,
-    .menu-button::before,
-    .menu-button::after {
-      display: block;
-      width: 18px;
-      height: 1px;
-      margin: 5px auto;
-      content: "";
-      background: currentColor;
-      transition: transform .2s ease, opacity .2s ease;
-    }
-
-    main { overflow: hidden; }
-    .hero {
-      width: min(calc(100% - 48px), var(--max));
-      margin: 0 auto;
-      padding: 104px 0 76px;
-      text-align: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      margin: 0 0 28px;
-      color: var(--muted);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { width: 34px; height: 1px; content: ""; background: var(--accent); }
-    .hero h1 {
-      max-width: 1000px;
-      margin: 0 auto 32px;
-      font-family: var(--serif);
-      font-size: clamp(2.55rem, 5.8vw, 5.25rem);
-      font-weight: 700;
-      letter-spacing: -.05em;
-      line-height: 1.18;
-    }
-    .hero h1 .placeholder { color: var(--faint); }
-    .hero h1 small {
-      display: block;
-      margin-top: 20px;
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: clamp(.86rem, 1.5vw, 1rem);
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .identity { display: grid; gap: 5px; color: var(--muted); }
-    .identity strong { color: var(--ink); font-size: 1.08rem; }
-    .identity span { font-size: .95rem; }
-    .keyword-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 9px;
-      margin-top: 34px;
-    }
-    .keyword-row span {
-      padding: 5px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: .78rem;
-      background: rgba(255,255,255,.28);
-    }
-    .scroll-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 58px;
-      color: var(--faint);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .scroll-note::before { width: 38px; height: 1px; content: ""; background: var(--faint); }
-
-    .section {
-      width: min(calc(100% - 48px), var(--max));
-      margin: 0 auto;
-      padding: 96px 0;
-      border-top: 1px solid var(--line);
-    }
-    .section-head {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 48px;
-      margin-bottom: 54px;
-    }
-    .section-no {
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: .92rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-    .section-title h2 {
-      margin: 0 0 14px;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      letter-spacing: -.035em;
-      line-height: 1.2;
-    }
-    .section-title p { max-width: 740px; margin: 0; color: var(--muted); }
-    .content-offset { margin-left: 188px; }
-
-    .abstract-grid {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 26px;
-    }
-    .paper-card {
-      padding: 34px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.28);
-    }
-    .paper-card h3 {
-      margin: 0 0 16px;
-      font-family: var(--serif);
-      font-size: 1.25rem;
-    }
-    .paper-card p { margin: 0; color: var(--muted); }
-    .paper-card p + p { margin-top: 14px; }
-    .meta-list { margin: 0; }
-    .meta-row {
-      display: grid;
-      grid-template-columns: 95px 1fr;
-      gap: 20px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .meta-row:first-child { padding-top: 0; }
-    .meta-row:last-child { padding-bottom: 0; border-bottom: 0; }
-    .meta-row dt { color: var(--faint); font-size: .8rem; font-weight: 700; }
-    .meta-row dd { margin: 0; color: var(--muted); font-size: .92rem; }
-
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-    .step {
-      position: relative;
-      min-height: 245px;
-      padding: 30px;
-      border-top: 2px solid var(--ink);
-      background: var(--paper-deep);
-      counter-increment: step;
-    }
-    .step::before {
-      display: block;
-      margin-bottom: 42px;
-      color: var(--accent);
-      content: "0" counter(step);
-      font-family: var(--serif);
-      font-size: .78rem;
-      font-weight: 700;
-    }
-    .step h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 1.25rem; }
-    .step p { margin: 0; color: var(--muted); font-size: .92rem; }
-
-    .method-frame {
-      display: grid;
-      grid-template-columns: 1fr 72px 1fr 72px 1fr;
-      align-items: stretch;
-      gap: 0;
-    }
-    .method-node {
-      display: grid;
-      min-height: 190px;
-      padding: 26px;
-      border: 1px solid var(--line);
-      align-content: space-between;
-      background: rgba(255,255,255,.25);
-    }
-    .method-node b { font-family: var(--serif); font-size: 1.12rem; }
-    .method-node span { color: var(--muted); font-size: .87rem; }
-    .connector { display: grid; place-items: center; color: var(--accent); }
-    .connector::before { width: 42px; height: 1px; content: ""; background: var(--accent); }
-
-    .experiment-layout {
-      display: grid;
-      grid-template-columns: .7fr 1.3fr;
-      gap: 26px;
-    }
-    .setup-list { margin: 0; padding: 0; list-style: none; }
-    .setup-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    .setup-list li:last-child { border-bottom: 0; }
-    .setup-list strong { color: var(--ink); font-weight: 650; }
-    .chart-placeholder {
-      position: relative;
-      min-height: 340px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(to right, transparent 0, transparent calc(25% - 1px), rgba(216,210,200,.62) 25%, transparent calc(25% + 1px)),
-        linear-gradient(to right, transparent 0, transparent calc(50% - 1px), rgba(216,210,200,.62) 50%, transparent calc(50% + 1px)),
-        linear-gradient(to right, transparent 0, transparent calc(75% - 1px), rgba(216,210,200,.62) 75%, transparent calc(75% + 1px)),
-        repeating-linear-gradient(to bottom, rgba(255,255,255,.3) 0, rgba(255,255,255,.3) 67px, rgba(216,210,200,.62) 68px);
-    }
-    .chart-line {
-      position: absolute;
-      inset: 35% 9% 24% 10%;
-      border-top: 3px solid var(--accent);
-      transform: skewY(-10deg);
-      transform-origin: left;
-    }
-    .chart-line::after {
-      position: absolute;
-      top: -7px;
-      right: -2px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      content: "";
-      background: var(--accent);
-    }
-    .chart-label {
-      position: absolute;
-      bottom: 22px;
-      left: 28px;
-      color: var(--faint);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .result-card { padding: 30px; border: 1px solid var(--line); }
-    .result-card strong {
-      display: block;
-      margin-bottom: 26px;
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: clamp(2.2rem, 4vw, 3.6rem);
-      line-height: 1;
-    }
-    .result-card h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 1.15rem; }
-    .result-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-    .resource-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
-    .resource {
-      display: grid;
-      grid-template-columns: 1fr 160px;
-      align-items: center;
-      gap: 20px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .resource h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.1rem; }
-    .resource p { margin: 0; color: var(--muted); font-size: .88rem; }
-    .resource span { color: var(--faint); font-size: .78rem; font-weight: 700; text-align: right; letter-spacing: .08em; text-transform: uppercase; }
-
-    footer {
-      margin-top: 38px;
-      color: var(--paper);
-      background: var(--ink);
-    }
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 30px;
-      width: min(calc(100% - 48px), var(--max));
-      margin: 0 auto;
-      padding: 58px 0;
-    }
-    .footer-inner strong { font-family: var(--serif); font-size: 1.35rem; }
-    .footer-inner p { max-width: 520px; margin: 8px 0 0; color: #aaa6a0; font-size: .88rem; }
-    .footer-inner small { color: #87827b; font-size: .74rem; }
-
-    [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
-    [data-reveal].visible { opacity: 1; transform: translateY(0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      [data-reveal] { opacity: 1; transform: none; }
-    }
-
-    @media (max-width: 900px) {
-      .nav { width: min(calc(100% - 32px), var(--max)); min-height: 68px; }
-      .menu-button { display: block; }
-      .nav-links {
-        position: absolute;
-        top: 68px;
-        right: 0;
-        left: 0;
-        display: none;
-        padding: 22px 24px 26px;
-        border-bottom: 1px solid var(--line);
-        background: var(--paper);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Youngtae Goh’s master’s thesis on class-aware personalization and curvature-aware heterogeneous federated learning.">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>Adaptive Federated Learning Methods | Youngtae Goh</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c1a'/%3E%3Cpath d='M17 17h30v7H35v23h-7V24H17z' fill='%23f7f5f0'/%3E%3Ccircle cx='45' cy='44' r='5' fill='%23905f3c'/%3E%3C/svg%3E">
+    <style>
+      :root {
+        --paper: #f7f5f0;
+        --paper-deep: #efebe3;
+        --ink: #1d1c1a;
+        --muted: #625e58;
+        --line: #d8d2c8;
+        --accent: #905f3c;
+        --accent-soft: #e8ded1;
+        --white: #fffdfa;
+        --max: 1160px;
+        --serif: Georgia,"Times New Roman",serif;
+        --sans: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
       }
-      .nav-links.open { display: flex; }
-      .nav-links a::after { bottom: -4px; }
-      .hero { width: min(calc(100% - 32px), var(--max)); padding: 76px 0 58px; }
-      .section { width: min(calc(100% - 32px), var(--max)); padding: 72px 0; }
-      .section-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 36px; }
-      .content-offset { margin-left: 0; }
-      .abstract-grid, .experiment-layout { grid-template-columns: 1fr; }
-      .steps, .result-grid { grid-template-columns: 1fr; }
-      .step { min-height: 0; }
-      .step::before { margin-bottom: 28px; }
-      .method-frame { grid-template-columns: 1fr; gap: 12px; }
-      .connector { height: 28px; }
-      .connector::before { width: 1px; height: 28px; }
-      .method-node { min-height: 140px; }
-    }
 
-    @media (max-width: 560px) {
-      body { font-size: 15px; }
-      .brand span:last-child { display: none; }
-      .hero h1 { font-size: 2.35rem; }
-      .hero h1 small { line-height: 1.6; }
-      .paper-card { padding: 25px; }
-      .meta-row { grid-template-columns: 78px 1fr; gap: 12px; }
-      .resource { grid-template-columns: 1fr; gap: 8px; }
-      .resource span { text-align: left; }
-      .footer-inner { grid-template-columns: 1fr; width: min(calc(100% - 32px), var(--max)); }
-      .footer-inner small { text-align: left; }
-    }
-  </style>
-</head>
-<body>
-  <div class="progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <nav class="nav" aria-label="주요 메뉴">
-      <a class="brand" href="#home" aria-label="홈으로 이동">
-        <span class="brand-mark">YT</span>
-        <span>Thesis Archive</span>
-      </a>
-      <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
-      <div class="nav-links">
-        <a class="active" href="#home">메인</a>
-        <a href="#background">연구 배경</a>
-        <a href="#method">연구 방법</a>
-        <a href="#experiment">실험</a>
-        <a href="#results">결과</a>
-        <a href="#resources">자료</a>
-      </div>
-    </nav>
-  </header>
+      * {
+        box-sizing: border-box;
+      }
 
-  <main>
-    <section class="hero" id="home" aria-labelledby="thesis-title">
-      <p class="eyebrow">M.S. Thesis Website</p>
-      <h1 id="thesis-title">
-        <span class="placeholder">연구 제목을 입력하세요</span>
-        <small>Research title will be placed here</small>
-      </h1>
-      <div class="identity">
-        <strong>고영태 · Youngtae Goh</strong>
-        <span>부산대학교 정보융합공학부 AI 전공</span>
-        <span>지도교수 ○○○ · 학위논문 제출 예정</span>
-      </div>
-      <div class="keyword-row" aria-label="연구 키워드">
-        <span>Federated Learning</span>
-        <span>5G / MEC</span>
-        <span>Model Optimization</span>
-        <span>AI Networking</span>
-      </div>
-      <a class="scroll-note" href="#abstract">Explore the research</a>
-    </section>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
 
-    <section class="section" id="abstract" data-reveal>
-      <div class="section-head">
-        <span class="section-no">00 / OVERVIEW</span>
-        <div class="section-title">
-          <h2>연구 개요</h2>
-          <p>논문의 제목과 목차가 확정되기 전에도 전체 연구의 방향을 간결하게 소개할 수 있는 영역입니다.</p>
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,.table-wrap:focus-visible {
+        outline: 3px solid #905f3c;
+        outline-offset: 4px;
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+      }
+
+      .skip {
+        position: absolute;
+        top: -100px;
+        left: 12px;
+        background: var(--ink);
+        color: white;
+        padding: 8px;
+        z-index: 120;
+      }
+
+      .skip:focus {
+        top: 8px;
+      }
+
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--accent);
+        width: 0;
+        z-index: 110;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(247,245,240,.96);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav {
+        width: min(calc(100% - 48px),var(--max));
+        margin: auto;
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 750;
+        font-size: .78rem;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--serif);
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        font-size: .83rem;
+        color: var(--muted);
+        font-weight: 650;
+        text-decoration: none;
+        padding: 8px 0;
+        border-bottom: 1px solid transparent;
+      }
+
+      .nav-links a:hover,.nav-links a.active {
+        color: var(--ink);
+        border-color: var(--accent);
+      }
+
+      .menu-button {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+        color: var(--ink);
+      }
+
+      main {
+        width: min(calc(100% - 48px),var(--max));
+        margin: auto;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 86px 0 64px;
+      }
+
+      .eyebrow,.section-no,.kicker {
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        font-size: .75rem;
+        font-weight: 750;
+        color: var(--accent);
+      }
+
+      .eyebrow:before {
+        content: "";
+        display: inline-block;
+        vertical-align: middle;
+        width: 32px;
+        height: 1px;
+        background: var(--accent);
+        margin-right: 12px;
+      }
+
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 600;
+        letter-spacing: -.045em;
+        line-height: 1.1;
+        font-size: clamp(2.45rem,5.6vw,4.7rem);
+        max-width: 1000px;
+        margin: 22px auto 26px;
+      }
+
+      .hero .lead {
+        max-width: 740px;
+        margin: 0 auto 22px;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      .identity {
+        display: grid;
+        gap: 3px;
+        color: var(--muted);
+        font-size: .93rem;
+      }
+
+      .identity strong {
+        font-size: 1.13rem;
+        color: var(--ink);
+      }
+
+      .keywords,.actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        margin: 26px auto 0;
+      }
+
+      .keywords span {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: .76rem;
+        color: var(--muted);
+      }
+
+      .actions a {
+        display: inline-block;
+        text-decoration: none;
+        font-size: .86rem;
+        font-weight: 700;
+        padding: 10px 18px;
+        border: 1px solid var(--line);
+      }
+
+      .actions a:first-child {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+
+      .hero-notes {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        border: 1px solid var(--line);
+        margin-top: 42px;
+        text-align: left;
+      }
+
+      .hero-notes article {
+        padding: 22px 26px;
+      }
+
+      .hero-notes article+article {
+        border-left: 1px solid var(--line);
+      }
+
+      .hero-notes strong {
+        display: block;
+        font: 600 2.15rem/1.1 var(--serif);
+        color: var(--accent);
+        margin: 5px 0 9px;
+      }
+
+      .hero-notes p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .85rem;
+      }
+
+      .section {
+        border-top: 1px solid var(--line);
+        padding: 68px 0;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 28px;
+        margin-bottom: 30px;
+      }
+
+      .section-no {
+        padding-top: 10px;
+      }
+
+      .section-title h2 {
+        font: 600 clamp(2rem,3.6vw,3.15rem)/1.13 var(--serif);
+        letter-spacing: -.035em;
+        margin: 0 0 10px;
+      }
+
+      .section-title p {
+        color: var(--muted);
+        margin: 0;
+        max-width: 790px;
+      }
+
+      .content {
+        margin-left: 158px;
+      }
+
+      .card {
+        padding: 26px;
+        border: 1px solid var(--line);
+        background: rgba(255,253,250,.65);
+        min-width: 0;
+      }
+
+      .grid2,.grid3 {
+        display: grid;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .grid2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .grid3 {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+
+      .card h3,h3 {
+        font: 600 1.4rem/1.3 var(--serif);
+        margin: 0 0 12px;
+      }
+
+      h4 {
+        font-size: .97rem;
+        margin: 0 0 8px;
+      }
+
+      .card p,p {
+        margin: 0 0 12px;
+      }
+
+      .card p:last-child,p:last-child {
+        margin-bottom: 0;
+      }
+
+      .muted,.note {
+        color: var(--muted);
+      }
+
+      .note {
+        font-size: .82rem;
+        line-height: 1.55;
+        margin-top: 10px;
+      }
+
+      .abstract {
+        display: grid;
+        grid-template-columns: 1fr 260px;
+        gap: 16px;
+      }
+
+      .meta {
+        margin: 0;
+      }
+
+      .meta dt {
+        font-size: .73rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+        margin-top: 14px;
+      }
+
+      .meta dt:first-child {
+        margin-top: 0;
+      }
+
+      .meta dd {
+        margin: 3px 0 0;
+        font-size: .93rem;
+      }
+
+      .subhead {
+        margin: 36px 0 14px;
+      }
+
+      .method-flow {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 14px;
+        margin: 20px 0;
+      }
+
+      .flow-step {
+        position: relative;
+        padding: 20px;
+        border-top: 2px solid var(--accent);
+        background: var(--paper-deep);
+      }
+
+      .flow-step .kicker {
+        font-size: .68rem;
+      }
+
+      .flow-step h4 {
+        margin: 8px 0;
+      }
+
+      .flow-step p {
+        color: var(--muted);
+        font-size: .86rem;
+      }
+
+      .diagram {
+        border: 1px solid var(--line);
+        background: var(--white);
+        padding: 22px;
+        margin: 18px 0;
+      }
+
+      .diagram figcaption,.figure-caption {
+        color: var(--muted);
+        font-size: .83rem;
+        margin-top: 12px;
+      }
+
+      .diagram svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .equation {
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        overflow: auto;
+        background: var(--paper-deep);
+        padding: 16px 18px;
+        margin: 18px 0;
+        border-left: 2px solid var(--accent);
+      }
+
+      .setup {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        margin: 0;
+        gap: 0 22px;
+      }
+
+      .setup div {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .setup dt {
+        font-size: .73rem;
+        color: var(--muted);
+        font-weight: 650;
+        letter-spacing: .035em;
+      }
+
+      .setup dd {
+        margin: 2px 0 0;
+        font-size: .9rem;
+        font-weight: 550;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        max-width: 100%;
+        border: 1px solid var(--line);
+        background: var(--white);
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-size: .83rem;
+        white-space: nowrap;
+      }
+
+      caption {
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 700;
+        background: var(--paper-deep);
+        white-space: normal;
+      }
+
+      th,td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      thead th {
+        font-size: .76rem;
+        color: var(--muted);
+        background: #faf8f3;
+      }
+
+      tbody tr:last-child>* {
+        border-bottom: 0;
+      }
+
+      th:first-child {
+        text-align: left;
+      }
+
+      tbody th {
+        font-weight: 550;
+      }
+
+      .ours {
+        background: #f0e8dc;
+      }
+
+      .ours th {
+        font-weight: 750;
+      }
+
+      td strong {
+        color: #4e3726;
+      }
+
+      td u {
+        text-underline-offset: 3px;
+      }
+
+      .table-note {
+        font-size: .77rem;
+        color: var(--muted);
+        margin: 5px 0 18px;
+      }
+
+      .result-callout {
+        border-left: 3px solid var(--accent);
+        background: var(--paper-deep);
+        padding: 18px 22px;
+        margin: 22px 0;
+      }
+
+      .result-callout strong {
+        color: var(--accent);
+      }
+
+      details {
+        border: 1px solid var(--line);
+        background: rgba(255,253,250,.45);
+        margin: 14px 0;
+        padding: 0 18px;
+      }
+
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+        padding: 15px 0;
+      }
+
+      details[open] {
+        padding-bottom: 15px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: end;
+        margin: 18px 0;
+      }
+
+      .control {
+        display: grid;
+        gap: 4px;
+      }
+
+      .control label {
+        font-size: .76rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      select {
+        background: var(--white);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        padding: 8px 12px;
+        min-width: 145px;
+      }
+
+      .chart-card {
+        padding: 17px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        min-width: 0;
+      }
+
+      .chart-card h4 {
+        font: 600 1.15rem var(--serif);
+      }
+
+      .chart-card svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        color: var(--muted);
+        font-size: .77rem;
+        margin: 10px 0 12px;
+      }
+
+      .chart-legend span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .chart-legend i {
+        display: inline-block;
+        width: 23px;
+        height: 0;
+        border-top: 3px solid;
+      }
+
+      .chart-legend .dashed {
+        border-top-style: dashed;
+      }
+
+      .chart-fallback {
+        color: var(--muted);
+        font-size: .86rem;
+      }
+
+      .resource {
+        padding: 17px 0;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .resource h3 {
+        font-size: 1.15rem;
+        margin: 0 0 4px;
+      }
+
+      .resource p {
+        font-size: .86rem;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .status {
+        font-size: .72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: .08em;
+      }
+
+      .references {
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      .references li {
+        margin: 9px 0;
+      }
+
+      .references a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+
+      .optional-figure {
+        margin: 18px 0;
+      }
+
+      .optional-figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid var(--line);
+        background: white;
+      }
+
+      .optional-figure[hidden] {
+        display: none;
+      }
+
+      footer {
+        background: var(--ink);
+        color: var(--paper);
+        margin-top: 25px;
+        padding: 38px 0;
+      }
+
+      .footer-inner {
+        width: min(calc(100% - 48px),var(--max));
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: end;
+      }
+
+      .footer-inner p {
+        color: #d0cbc3;
+        font-size: .85rem;
+        margin: 5px 0 0;
+      }
+
+      .footer-inner a {
+        font-size: .8rem;
+        color: #d0cbc3;
+      }
+
+      @media (max-width:960px) {
+        .nav-links {
+          gap: 13px;
+        }
+
+        .content {
+          margin-left: 0;
+        }
+
+        .section-head {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+
+        .section-no {
+          padding-top: 0;
+        }
+
+        .abstract {
+          grid-template-columns: 1fr 230px;
+        }
+
+        .hero h1 {
+          max-width: 850px;
+        }
+      }
+
+      @media (max-width:760px) {
+        main,.nav,.footer-inner {
+          width: calc(100% - 32px);
+        }
+
+        .menu-button {
+          display: block;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 72px;
+          left: 0;
+          right: 0;
+          background: var(--paper);
+          padding: 15px 24px 23px;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 3px;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .hero {
+          padding: 54px 0 42px;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.2rem,7.4vw,3.6rem);
+        }
+
+        .hero-notes,.grid2,.grid3,.abstract,.method-flow {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-notes article+article {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+
+        .section {
+          padding: 44px 0;
+        }
+
+        .section-head {
+          margin-bottom: 24px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+
+        .diagram {
+          padding: 12px;
+        }
+
+        .setup {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .resource {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+
+        .chart-card {
+          padding: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#abstract" class="skip">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#home"><span class="brand-mark">YT</span><span>Thesis Archive</span></a>
+        <button class="menu-button" aria-controls="nav-links" aria-expanded="false" type="button">Menu</button>
+        <div id="nav-links" class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#background">Background</a>
+          <a href="#cao">CAO</a>
+          <a href="#capo">CAPO</a>
+          <a href="#integration">Integration</a>
+          <a href="#conclusion">Conclusion</a>
+          <a href="#resources">Resources</a>
         </div>
-      </div>
-      <div class="content-offset abstract-grid">
-        <article class="paper-card">
-          <h3>초록 · Abstract</h3>
-          <p>이곳에 연구의 배경, 해결하고자 하는 문제, 제안 방법, 핵심 결과를 2–3개 문단으로 요약합니다. 현재는 홈페이지의 전체 레이아웃을 확인할 수 있도록 임시 문구를 배치했습니다.</p>
-          <p>논문 내용이 확정되면 국문 초록과 영문 초록을 나누거나, 핵심 문장만 남기는 방식으로 자유롭게 수정할 수 있습니다.</p>
-        </article>
-        <aside class="paper-card" aria-label="논문 정보">
-          <dl class="meta-list">
-            <div class="meta-row"><dt>연구자</dt><dd>고영태</dd></div>
-            <div class="meta-row"><dt>소속</dt><dd>부산대학교</dd></div>
-            <div class="meta-row"><dt>학위</dt><dd>석사학위논문 예정</dd></div>
-            <div class="meta-row"><dt>분야</dt><dd>AI · 네트워크 · 연합학습</dd></div>
-            <div class="meta-row"><dt>연도</dt><dd>20XX</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="background" data-reveal>
-      <div class="section-head">
-        <span class="section-no">01 / BACKGROUND</span>
-        <div class="section-title">
-          <h2>연구 배경</h2>
-          <p>독자가 문제 상황에서 연구 필요성까지 자연스럽게 이해할 수 있도록 세 단계로 정리합니다.</p>
+      </nav>
+    </header>
+    <main>
+      <!-- HOME SECTION -->
+      <section class="hero" id="home" aria-labelledby="thesis-title">
+        <p class="eyebrow">Master’s Thesis · Federated Learning</p>
+        <h1 id="thesis-title">Adaptive Federated Learning Methods for Data and Model Heterogeneity</h1>
+        <p class="lead">
+          Class-aware personalization and curvature-aware optimization for federated learning across
+          heterogeneous clients.
+        </p>
+        <div class="identity">
+          <strong>Youngtae Goh</strong>
+          <span>Pusan National University · AI major</span>
+          <span>Advisor: Younghwan Yoo</span>
         </div>
-      </div>
-      <div class="content-offset steps">
-        <article class="step">
-          <h3>문제 상황</h3>
-          <p>기존 환경에서 발생하는 성능 저하, 자원 제약 또는 구조적 한계를 설명합니다.</p>
-        </article>
-        <article class="step">
-          <h3>기존 연구의 한계</h3>
-          <p>관련 연구가 해결하지 못한 부분과 실제 적용 과정의 어려움을 정리합니다.</p>
-        </article>
-        <article class="step">
-          <h3>연구 목표</h3>
-          <p>본 연구가 해결하려는 핵심 문제와 기대하는 기술적 기여를 제시합니다.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="method" data-reveal>
-      <div class="section-head">
-        <span class="section-no">02 / METHOD</span>
-        <div class="section-title">
-          <h2>연구 방법</h2>
-          <p>제안 기법의 흐름을 한눈에 볼 수 있는 개념도 영역입니다. 실제 알고리즘이 정해지면 단계명과 설명을 교체하면 됩니다.</p>
+        <div class="keywords">
+          <span>Federated Learning</span>
+          <span>Data Heterogeneity</span>
+          <span>Model Heterogeneity</span>
+          <span>Personalization</span>
+          <span>Second-Order Optimization</span>
         </div>
-      </div>
-      <div class="content-offset method-frame" role="img" aria-label="입력, 제안 모델, 출력으로 이어지는 연구 방법 개념도">
-        <div class="method-node"><b>Input</b><span>데이터 및 시스템 상태<br>실험 환경과 가정</span></div>
-        <div class="connector" aria-hidden="true"></div>
-        <div class="method-node"><b>Proposed Method</b><span>핵심 알고리즘<br>학습 및 최적화 과정</span></div>
-        <div class="connector" aria-hidden="true"></div>
-        <div class="method-node"><b>Output</b><span>예측 또는 의사결정<br>성능 개선 결과</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="experiment" data-reveal>
-      <div class="section-head">
-        <span class="section-no">03 / EXPERIMENT</span>
-        <div class="section-title">
-          <h2>실험 구성</h2>
-          <p>데이터셋, 비교 방법, 평가 지표와 같은 재현 정보를 정리하고 대표 그래프를 배치하는 섹션입니다.</p>
+        <div class="actions">
+          <a href="#cao">Explore the methods</a>
+          <a href="#integration">View experiments</a>
         </div>
-      </div>
-      <div class="content-offset experiment-layout">
-        <article class="paper-card">
-          <h3>Experimental Setup</h3>
-          <ul class="setup-list">
-            <li><strong>Dataset</strong><span>추후 작성</span></li>
-            <li><strong>Backbone</strong><span>추후 작성</span></li>
-            <li><strong>Baselines</strong><span>추후 작성</span></li>
-            <li><strong>Metrics</strong><span>추후 작성</span></li>
-            <li><strong>Environment</strong><span>추후 작성</span></li>
-          </ul>
-        </article>
-        <div class="chart-placeholder" aria-label="결과 그래프가 들어갈 자리">
-          <div class="chart-line" aria-hidden="true"></div>
-          <span class="chart-label">Result figure placeholder</span>
+        <div class="hero-notes">
+          <article>
+            <span class="kicker">CAO · Server accuracy</span>
+            <strong>+13.13 pp</strong>
+            <p>Over FedProx on CIFAR-100 under extreme label heterogeneity.</p>
+          </article>
+          <article>
+            <span class="kicker">CAPO · Downlink</span>
+            <strong>1.005×</strong>
+            <p>Relative to submodel-only transmission at full model capacity.</p>
+          </article>
+          <article>
+            <span class="kicker">CAO + CAPO · Client accuracy</span>
+            <strong>+14.53 pp</strong>
+            <p>Over CAPO on CIFAR-100 at Dirichlet α = 0.3.</p>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="results" data-reveal>
-      <div class="section-head">
-        <span class="section-no">04 / RESULTS</span>
-        <div class="section-title">
-          <h2>주요 결과</h2>
-          <p>논문의 가장 중요한 수치와 관찰 결과를 짧고 강하게 전달하는 영역입니다.</p>
+      </section>
+      <!-- ABSTRACT SECTION -->
+      <section class="section" id="abstract" aria-labelledby="abstract-title">
+        <div class="section-head">
+          <div class="section-no">01 / Overview</div>
+          <div class="section-title">
+            <h2 id="abstract-title">Abstract</h2>
+            <p>Two complementary approaches to heterogeneous federated learning.</p>
+          </div>
         </div>
-      </div>
-      <div class="content-offset result-grid">
-        <article class="result-card">
-          <strong>+00%</strong>
-          <h3>성능 향상</h3>
-          <p>대표 비교 기법 대비 핵심 성능 지표의 개선 정도를 입력합니다.</p>
-        </article>
-        <article class="result-card">
-          <strong>−00%</strong>
-          <h3>비용 감소</h3>
-          <p>연산량, 통신량 또는 지연시간 감소 효과를 입력합니다.</p>
-        </article>
-        <article class="result-card">
-          <strong>00×</strong>
-          <h3>확장성</h3>
-          <p>클라이언트, 클래스 또는 시스템 규모 확장 결과를 입력합니다.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="resources" data-reveal>
-      <div class="section-head">
-        <span class="section-no">05 / ARCHIVE</span>
-        <div class="section-title">
-          <h2>참고문헌 및 자료</h2>
-          <p>논문 원문, 발표 자료, 코드와 데이터 링크를 한곳에 정리할 수 있습니다.</p>
+        <div class="content">
+          <div class="abstract">
+            <article class="card">
+              <p>
+                Federated learning (FL) enables distributed clients to collaboratively train models
+                without directly sharing their private data. In practical FL environments,
+                heterogeneous class distributions can induce local drift, while differences in
+                computational resources can limit the participation of resource-constrained clients.
+              </p>
+              <p>
+                To address data heterogeneity, this thesis proposes <strong>Class Aware One-vs-Rest
+                (CAO)</strong>, a personalized federated learning method that selectively trains and
+                aggregates independent classification heads according to the classes available on
+                each client. CAO mitigates interference between class-specific updates and supports
+                flexible class expansion.
+              </p>
+              <p>
+                To address model heterogeneity, <strong>Curvature Aware Pruning and Optimization
+                (CAPO)</strong> estimates global curvature at the server using synthetic Gaussian
+                inputs and weight space symmetries. Its compact curvature representation supports
+                resource-adaptive submodel extraction and communication-efficient second-order local
+                optimization without client-side curvature estimation.
+              </p>
+              <p>
+                Experiments on CIFAR-10 and CIFAR-100 demonstrate the benefits of both methods.
+                Their integration, CAO+CAPO, substantially improves client accuracy across model
+                capacities while maintaining competitive server accuracy.
+              </p>
+            </article>
+            <aside class="card">
+              <h3>Thesis information</h3>
+              <dl class="meta">
+                <dt>Author</dt>
+                <dd>Youngtae Goh</dd>
+                <dt>Institution</dt>
+                <dd>Pusan National University</dd>
+                <dt>Advisor</dt>
+                <dd>Younghwan Yoo</dd>
+                <dt>Degree</dt>
+                <dd>Master’s thesis</dd>
+                <dt>Research areas</dt>
+                <dd>Federated learning · Personalization · Model optimization</dd>
+              </dl>
+            </aside>
+          </div>
         </div>
+      </section>
+      <!-- BACKGROUND SECTION -->
+      <section class="section" id="background" aria-labelledby="background-title">
+        <div class="section-head">
+          <div class="section-no">02 / Motivation</div>
+          <div class="section-title">
+            <h2 id="background-title">Research background</h2>
+            <p>The same global model is not equally suitable for every client.</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="grid2">
+            <article class="card">
+              <h3>Data heterogeneity</h3>
+              <p>
+                Non-IID class distributions lead to different local optimization directions.
+                Conventional softmax classifiers couple class predictions, so training on locally
+                absent classes may interfere with useful class-specific updates during aggregation.
+              </p>
+              <p class="kicker">CAO · Personalized FL</p>
+            </article>
+            <article class="card">
+              <h3>Model heterogeneity</h3>
+              <p>
+                Clients have different computing and memory capacities. Static extraction can
+                concentrate updates on fixed regions, while extraction without importance
+                information may retain less useful parameters. Client-side curvature estimation also
+                introduces overhead.
+              </p>
+              <p class="kicker">CAPO · Heterogeneous FL</p>
+            </article>
+          </div>
+          <div class="result-callout">
+            <strong>Research objective.</strong> Adapt the model assigned to each client, its local optimization, and the server aggregation procedure to client-specific data and resource characteristics.
+          </div>
+        </div>
+      </section>
+      <!-- CAO SECTION -->
+      <section class="section" id="cao" aria-labelledby="cao-title">
+        <div class="section-head">
+          <div class="section-no">03 / Method I</div>
+          <div class="section-title">
+            <h2 id="cao-title">CAO</h2>
+            <p>Class-aware personalization for heterogeneous local class distributions.</p>
+          </div>
+        </div>
+        <div class="content">
+          <p class="kicker">Class Aware One-vs-Rest · Personalized federated learning</p>
+          <p>
+            CAO replaces a shared softmax classifier with independent binary OvR classifiers. For
+            each communication round, the server assigns only the heads associated with a client’s
+            local class set, together with the feature extractor.
+          </p>
+          <figure class="diagram">
+            <svg viewBox="0 0 720 235" role="img" aria-labelledby="cao-diagram-title">
+              <title id="cao-diagram-title">CAO: shared feature extractor and independent heads sent to clients with different class sets and aggregated by class</title>
+              <defs>
+                <marker id="arr1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                  <path d="M0 0 L6 3 L0 6Z" fill="#905f3c"/>
+                </marker>
+              </defs>
+              <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1c1a">
+                <rect x="230" y="8" width="260" height="72" rx="4" fill="#efebe3" stroke="#d8d2c8"/>
+                <text x="360" y="28" text-anchor="middle" font-weight="700">Global model · server</text>
+                <rect x="247" y="38" width="98" height="27" rx="3" fill="#e1d4c3"/>
+                <text x="296" y="56" text-anchor="middle" font-size="11">Backbone</text>
+                <rect x="356" y="38" width="31" height="27" rx="3" fill="#c6d8e0"/>
+                <text x="371" y="56" text-anchor="middle">1</text>
+                <rect x="395" y="38" width="31" height="27" rx="3" fill="#e9c6a8"/>
+                <text x="410" y="56" text-anchor="middle">2</text>
+                <rect x="434" y="38" width="31" height="27" rx="3" fill="#cbd8bd"/>
+                <text x="449" y="56" text-anchor="middle">3</text>
+                <path d="M320 81 L185 133" stroke="#905f3c" fill="none" marker-end="url(#arr1)"/>
+                <path d="M400 81 L535 133" stroke="#905f3c" fill="none" marker-end="url(#arr1)"/>
+                <path d="M225 133 L343 83" stroke="#8d8982" stroke-dasharray="4 4" fill="none" marker-end="url(#arr1)"/>
+                <path d="M495 133 L377 83" stroke="#8d8982" stroke-dasharray="4 4" fill="none" marker-end="url(#arr1)"/>
+                <text x="360" y="113" text-anchor="middle" font-size="11" fill="#625e58">Select heads / aggregate by class</text>
+                <rect x="50" y="139" width="260" height="84" rx="4" fill="#faf8f3" stroke="#d8d2c8"/>
+                <text x="180" y="160" text-anchor="middle" font-weight="700">Client A · Classes 1, 2</text>
+                <rect x="69" y="174" width="112" height="30" rx="3" fill="#e1d4c3"/>
+                <text x="125" y="194" text-anchor="middle" font-size="11">Backbone</text>
+                <rect x="195" y="174" width="40" height="30" rx="3" fill="#c6d8e0"/>
+                <text x="215" y="194" text-anchor="middle">1</text>
+                <rect x="243" y="174" width="40" height="30" rx="3" fill="#e9c6a8"/>
+                <text x="263" y="194" text-anchor="middle">2</text>
+                <rect x="410" y="139" width="260" height="84" rx="4" fill="#faf8f3" stroke="#d8d2c8"/>
+                <text x="540" y="160" text-anchor="middle" font-weight="700">Client B · Classes 2, 3</text>
+                <rect x="429" y="174" width="112" height="30" rx="3" fill="#e1d4c3"/>
+                <text x="485" y="194" text-anchor="middle" font-size="11">Backbone</text>
+                <rect x="555" y="174" width="40" height="30" rx="3" fill="#e9c6a8"/>
+                <text x="575" y="194" text-anchor="middle">2</text>
+                <rect x="603" y="174" width="40" height="30" rx="3" fill="#cbd8bd"/>
+                <text x="623" y="194" text-anchor="middle">3</text>
+              </g>
+            </svg>
+            <figcaption>
+              Illustrative class-aware training and aggregation. The backbone is shared; each client
+              trains only its available heads. Class 2 receives updates from both clients.
+            </figcaption>
+          </figure>
+          <div class="method-flow">
+            <article class="flow-step">
+              <span class="kicker">Step 01</span>
+              <h4>Class-aware selection</h4>
+              <p>
+                Send the shared feature extractor and only the OvR heads associated with the
+                client’s local classes.
+              </p>
+            </article>
+            <article class="flow-step">
+              <span class="kicker">Step 02</span>
+              <h4>Local optimization</h4>
+              <p>Train the selected heads and backbone with binary cross-entropy using private local data.</p>
+            </article>
+            <article class="flow-step">
+              <span class="kicker">Step 03</span>
+              <h4>Class-wise aggregation</h4>
+              <p>
+                Aggregate the backbone across participating clients and each head only across
+                clients that possess the corresponding class.
+              </p>
+            </article>
+          </div>
+          <div class="equation" aria-label="Class-wise aggregation">
+            w<sub>c</sub><sup>t+1</sup> = Σ<sub>k ∈ K<sub>t</sub><sup>(c)</sup></sub> n<sub>k</sub>w<sub>k,c</sub><sup>t+1</sup> / Σ<sub>k ∈ K<sub>t</sub><sup>(c)</sup></sub> n<sub>k</sub>
+          </div>
+          <p class="note">
+            K<sub>t</sub><sup>(c)</sup> denotes participating clients with samples of class c;
+            n<sub>k</sub> is the local sample count. Independent heads also allow new classes to be
+            added without restructuring existing heads.
+          </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_overview.png" alt="Original thesis figure: Overview of CAO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAO.</figcaption>
+          </figure>
+          <h3 class="subhead">Experimental setup</h3>
+          <article class="card">
+            <h3>Extreme label heterogeneity</h3>
+            <dl class="setup">
+              <div>
+                <dt>Dataset</dt>
+                <dd>CIFAR-100</dd>
+              </div>
+              <div>
+                <dt>Class partition</dt>
+                <dd>10 disjoint sets · 10 classes per client</dd>
+              </div>
+              <div>
+                <dt>Backbone</dt>
+                <dd>ResNet-56</dd>
+              </div>
+              <div>
+                <dt>Clients / participation</dt>
+                <dd>10 / 50% per round</dd>
+              </div>
+              <div>
+                <dt>Rounds / local epochs</dt>
+                <dd>150 / 1</dd>
+              </div>
+              <div>
+                <dt>Batch size / optimizer</dt>
+                <dd>64 / Adam (0.001)</dd>
+              </div>
+              <div>
+                <dt>Independent runs</dt>
+                <dd>10</dd>
+              </div>
+              <div>
+                <dt>Hardware</dt>
+                <dd>NVIDIA GeForce RTX 5070</dd>
+              </div>
+            </dl>
+          </article>
+          <h3 class="subhead">Results</h3>
+          <div class="grid3">
+            <article class="card">
+              <h3>39.93%</h3>
+              <p>Server accuracy, compared with 26.80% for FedProx (+13.13 percentage points).</p>
+            </article>
+            <article class="card">
+              <h3>82.64%</h3>
+              <p>Mean client accuracy, close to FedPer’s 82.98%.</p>
+            </article>
+            <article class="card">
+              <h3>28.90%</h3>
+              <p>Server accuracy on newly added classes, compared with 6.41% for FedProx.</p>
+            </article>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-100 · ResNet-56 · 150 rounds (%, mean ± SD)">
+            <table>
+              <caption>CIFAR-100 · ResNet-56 · 150 rounds (%, mean ± SD)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Server</th>
+                  <th scope="col">Client</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">FedAvg</th>
+                  <td>22.89 ± 2.54</td>
+                  <td>81.28 ± 0.79</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedProx</th>
+                  <td><u>26.80 ± 2.91</u></td>
+                  <td>81.38 ± 0.89</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedBABU</th>
+                  <td>—</td>
+                  <td>80.56 ± 1.34</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedPer</th>
+                  <td>—</td>
+                  <td><strong>82.98 ± 0.81</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">FedRep</th>
+                  <td>—</td>
+                  <td>73.20 ± 1.40</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedABC</th>
+                  <td>7.86 ± 1.96</td>
+                  <td>43.63 ± 6.10</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedRS</th>
+                  <td>11.86 ± 2.63</td>
+                  <td>77.75 ± 1.14</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedLC</th>
+                  <td>25.07 ± 2.49</td>
+                  <td>81.87 ± 0.81</td>
+                </tr>
+                <tr class="ours">
+                  <th scope="row">CAO</th>
+                  <td><strong>39.93 ± 1.93</strong></td>
+                  <td><u>82.64 ± 1.05</u></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Bold: highest; underline: second highest. A dash means server accuracy is not reported
+            for that method.
+          </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_resnet56.png" alt="CAO server and mean client accuracy across communication rounds." loading="lazy">
+            <figcaption class="figure-caption">
+              CAO server and mean client accuracy across communication rounds.
+            </figcaption>
+          </figure>
+          <h3 class="subhead">Class scalability</h3>
+          <p>
+            After 150 rounds, ten CIFAR-10 classes are added to the original CIFAR-100 class space,
+            one new class per client, followed by 50 additional rounds. CAO attains the highest
+            accuracy across all four reported old/new class metrics in the ResNet-56 experiment.
+          </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Class expansion: 100 → 110 classes (%, mean ± SD)">
+            <table>
+              <caption>Class expansion: 100 → 110 classes (%, mean ± SD)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Server Old</th>
+                  <th scope="col">Server New</th>
+                  <th scope="col">Client Old</th>
+                  <th scope="col">Client New</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">FedAvg</th>
+                  <td>25.98 ± 0.84</td>
+                  <td>5.03 ± 2.54</td>
+                  <td><u>81.40 ± 0.36</u></td>
+                  <td>80.16 ± 3.45</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedProx</th>
+                  <td><u>31.91 ± 1.23</u></td>
+                  <td><u>6.41 ± 1.74</u></td>
+                  <td>80.76 ± 0.69</td>
+                  <td><u>84.25 ± 2.19</u></td>
+                </tr>
+                <tr>
+                  <th scope="row">FedABC</th>
+                  <td>10.57 ± 0.82</td>
+                  <td>0.00 ± 0.00</td>
+                  <td>44.69 ± 1.30</td>
+                  <td>1.69 ± 3.40</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedCLASS</th>
+                  <td>19.06 ± 1.02</td>
+                  <td>0.03 ± 0.09</td>
+                  <td>74.05 ± 0.88</td>
+                  <td>81.71 ± 1.86</td>
+                </tr>
+                <tr class="ours">
+                  <th scope="row">CAO</th>
+                  <td><strong>40.24 ± 0.53</strong></td>
+                  <td><strong>28.90 ± 2.25</strong></td>
+                  <td><strong>83.61 ± 0.28</strong></td>
+                  <td><strong>87.02 ± 1.83</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_resnet56_expansion.png" alt="Class expansion results for ResNet-56." loading="lazy">
+            <figcaption class="figure-caption">Class expansion results for ResNet-56.</figcaption>
+          </figure>
+          <details>
+            <summary>Additional CAO experiments: pretraining and alternative backbones</summary>
+            <p>
+              CAO achieves 54.82% server and 88.03% mean client accuracy with a pretrained
+              ResNet-56. With ResNet-32 and MobileNetV2, it also attains the highest server accuracy
+              in the main performance comparison. In MobileNetV2 class expansion, the highest server
+              accuracy on new classes belongs to FedProx, and the highest new-class client accuracy
+              belongs to FedCLASS.
+            </p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Pretrained ResNet-56 (%, mean ± SD)">
+              <table>
+                <caption>Pretrained ResNet-56 (%, mean ± SD)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Server</th>
+                    <th scope="col">Client</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedAvg</th>
+                    <td>34.85 ± 2.30</td>
+                    <td>87.65 ± 0.91</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedProx</th>
+                    <td><u>43.56 ± 3.27</u></td>
+                    <td><u>87.81 ± 0.88</u></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedBABU</th>
+                    <td>—</td>
+                    <td>87.70 ± 0.87</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedPer</th>
+                    <td>—</td>
+                    <td>81.46 ± 1.32</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRep</th>
+                    <td>—</td>
+                    <td>87.79 ± 0.81</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedABC</th>
+                    <td>12.23 ± 2.53</td>
+                    <td>52.00 ± 5.47</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRS</th>
+                    <td>26.33 ± 4.29</td>
+                    <td>85.89 ± 2.22</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedLC</th>
+                    <td>36.12 ± 2.56</td>
+                    <td>87.54 ± 0.87</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO</th>
+                    <td><strong>54.82 ± 1.72</strong></td>
+                    <td><strong>88.03 ± 0.74</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="ResNet-32 (%, mean ± SD)">
+              <table>
+                <caption>ResNet-32 (%, mean ± SD)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Server</th>
+                    <th scope="col">Client</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedAvg</th>
+                    <td>21.32 ± 2.62</td>
+                    <td>81.13 ± 1.20</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedProx</th>
+                    <td><u>25.63 ± 2.32</u></td>
+                    <td>80.86 ± 1.19</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedPer</th>
+                    <td>—</td>
+                    <td><strong>83.06 ± 1.02</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRep</th>
+                    <td>—</td>
+                    <td>73.02 ± 1.43</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedBABU</th>
+                    <td>—</td>
+                    <td>79.87 ± 1.42</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedABC</th>
+                    <td>6.56 ± 1.10</td>
+                    <td>43.25 ± 3.73</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRS</th>
+                    <td>10.85 ± 2.68</td>
+                    <td>76.56 ± 1.56</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedLC</th>
+                    <td>23.28 ± 2.30</td>
+                    <td>81.45 ± 0.89</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO</th>
+                    <td><strong>39.75 ± 2.10</strong></td>
+                    <td><u>82.28 ± 1.19</u></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="MobileNetV2 (%, mean ± SD)">
+              <table>
+                <caption>MobileNetV2 (%, mean ± SD)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Server</th>
+                    <th scope="col">Client</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedAvg</th>
+                    <td>33.74 ± 2.73</td>
+                    <td><u>85.94 ± 0.90</u></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedProx</th>
+                    <td><u>35.55 ± 2.64</u></td>
+                    <td>85.57 ± 0.80</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedPer</th>
+                    <td>—</td>
+                    <td><strong>86.05 ± 0.87</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRep</th>
+                    <td>—</td>
+                    <td>85.80 ± 0.77</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedBABU</th>
+                    <td>—</td>
+                    <td>79.31 ± 1.13</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedABC</th>
+                    <td>8.73 ± 1.94</td>
+                    <td>55.90 ± 5.29</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedRS</th>
+                    <td>19.16 ± 2.31</td>
+                    <td>84.26 ± 1.13</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedLC</th>
+                    <td>34.18 ± 2.80</td>
+                    <td>85.71 ± 0.69</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO</th>
+                    <td><strong>42.32 ± 2.13</strong></td>
+                    <td>85.62 ± 0.77</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="ResNet-32 · Class expansion (%, mean ± SD)">
+              <table>
+                <caption>ResNet-32 · Class expansion (%, mean ± SD)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Server Old</th>
+                    <th scope="col">Server New</th>
+                    <th scope="col">Client Old</th>
+                    <th scope="col">Client New</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedAvg</th>
+                    <td>22.56 ± 1.52</td>
+                    <td>5.76 ± 2.54</td>
+                    <td>80.49 ± 0.44</td>
+                    <td><u>86.80 ± 2.15</u></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedProx</th>
+                    <td><u>28.66 ± 1.97</u></td>
+                    <td><u>9.96 ± 3.97</u></td>
+                    <td><u>81.84 ± 0.78</u></td>
+                    <td>84.83 ± 2.06</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedABC</th>
+                    <td>8.87 ± 0.96</td>
+                    <td>0.00 ± 0.00</td>
+                    <td>39.96 ± 1.43</td>
+                    <td>0.00 ± 0.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedCLASS</th>
+                    <td>0.00 ± 0.00</td>
+                    <td>0.00 ± 0.00</td>
+                    <td>0.00 ± 0.00</td>
+                    <td>0.00 ± 0.00</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO</th>
+                    <td><strong>36.61 ± 1.04</strong></td>
+                    <td><strong>32.51 ± 2.94</strong></td>
+                    <td><strong>85.22 ± 0.44</strong></td>
+                    <td><strong>88.07 ± 1.39</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="MobileNetV2 · Class expansion (%, mean ± SD)">
+              <table>
+                <caption>MobileNetV2 · Class expansion (%, mean ± SD)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Server Old</th>
+                    <th scope="col">Server New</th>
+                    <th scope="col">Client Old</th>
+                    <th scope="col">Client New</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedAvg</th>
+                    <td>36.32 ± 2.12</td>
+                    <td>10.02 ± 3.00</td>
+                    <td><u>85.79 ± 0.32</u></td>
+                    <td><u>81.49 ± 1.22</u></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedProx</th>
+                    <td><u>40.83 ± 2.39</u></td>
+                    <td><strong>20.69 ± 2.75</strong></td>
+                    <td>85.68 ± 0.54</td>
+                    <td>81.39 ± 1.53</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedABC</th>
+                    <td>10.68 ± 0.90</td>
+                    <td>0.00 ± 0.00</td>
+                    <td>55.57 ± 1.72</td>
+                    <td>73.44 ± 6.55</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedCLASS</th>
+                    <td>30.03 ± 0.87</td>
+                    <td>0.01 ± 0.03</td>
+                    <td>83.91 ± 0.54</td>
+                    <td><strong>82.79 ± 1.96</strong></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO</th>
+                    <td><strong>42.67 ± 0.78</strong></td>
+                    <td><u>18.73 ± 4.25</u></td>
+                    <td><strong>87.58 ± 0.27</strong></td>
+                    <td>78.33 ± 2.85</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- CAPO SECTION -->
+      <section class="section" id="capo" aria-labelledby="capo-title">
+        <div class="section-head">
+          <div class="section-no">04 / Method II</div>
+          <div class="section-title">
+            <h2 id="capo-title">CAPO</h2>
+            <p>Server-side curvature for resource-adaptive model extraction and optimization.</p>
+          </div>
+        </div>
+        <div class="content">
+          <p class="kicker">Curvature Aware Pruning and Optimization · Heterogeneous federated learning</p>
+          <p>
+            CAPO estimates global model curvature at the server instead of requiring clients to
+            compute curvature on their resource-constrained submodels. The same compact
+            representation is used for parameter importance estimation and second-order local
+            optimization.
+          </p>
+          <div class="method-flow">
+            <article class="flow-step">
+              <span class="kicker">Step 01</span>
+              <h4>Synthetic calibration</h4>
+              <p>
+                Generate 512 Gaussian inputs and sample hard pseudo-labels from temperature-scaled
+                global model predictions (T = 2). Compute a calibration gradient.
+              </p>
+            </article>
+            <article class="flow-step">
+              <span class="kicker">Step 02</span>
+              <h4>Compact curvature</h4>
+              <p>
+                Exploit weight space symmetries to represent the orbit-averaged gradient second
+                moment using compact factors. Estimate the Hessian and rank parameters with a
+                second-order importance criterion.
+              </p>
+            </article>
+            <article class="flow-step">
+              <span class="kicker">Step 03</span>
+              <h4>Capacity-aware learning</h4>
+              <p>
+                Send each client its capacity-constrained submodel and inverse curvature factors.
+                Perform local second-order optimization and aggregate updated coordinates using
+                masks.
+              </p>
+            </article>
+          </div>
+          <div class="grid2">
+            <article class="card">
+              <h3>Parameter importance</h3>
+              <div class="equation">
+                I<sub>i</sub> ≈ ½ w<sub>i</sub><sup>2</sup> Ĥ<sub>ii</sub>
+              </div>
+              <p class="muted">
+                The server retains high-importance parameters under each client’s capacity
+                constraint, following the second-order criterion of Optimal Brain Damage.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Second-order optimization</h3>
+              <div class="equation">
+                w ← w − η Ĥ<sup>−1</sup>g
+              </div>
+              <p class="muted">
+                The inverse curvature representation is computed from surrogate matrices with
+                relative eigenvalue truncation and reused throughout local training.
+              </p>
+            </article>
+          </div>
+          <h3 class="subhead">Compact curvature representation</h3>
+          <p>
+            ResNet-18 is partitioned into ten curvature blocks: the stem, eight residual blocks, and
+            the classifier. Channel permutation symmetries enable small surrogate matrices and
+            compact factors, avoiding explicit construction of the full Hessian.
+          </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/overview.png" alt="Original thesis figure: Overview of CAPO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAPO.</figcaption>
+          </figure>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/symo_explain.png" alt="Weight space symmetry and orbit averaging." loading="lazy">
+            <figcaption class="figure-caption">Weight space symmetry and orbit averaging.</figcaption>
+          </figure>
+          <h3 class="subhead">Experimental setup</h3>
+          <article class="card">
+            <h3>Resource-constrained clients</h3>
+            <dl class="setup">
+              <div>
+                <dt>Datasets</dt>
+                <dd>CIFAR-10 / CIFAR-100</dd>
+              </div>
+              <div>
+                <dt>Backbone</dt>
+                <dd>CIFAR-adapted ResNet-18; static BN</dd>
+              </div>
+              <div>
+                <dt>Data partition</dt>
+                <dd>Dirichlet α = 0.3; additional α = 0.1</dd>
+              </div>
+              <div>
+                <dt>Clients / participation</dt>
+                <dd>100 / 10% per round</dd>
+              </div>
+              <div>
+                <dt>Capacity ratios</dt>
+                <dd>1/64, 1/16, 1/4, 1; 25 clients each</dd>
+              </div>
+              <div>
+                <dt>Rounds / local epochs</dt>
+                <dd>500 / 5</dd>
+              </div>
+              <div>
+                <dt>Client batch size</dt>
+                <dd>20</dd>
+              </div>
+              <div>
+                <dt>SGD learning rate</dt>
+                <dd>0.1</dd>
+              </div>
+              <div>
+                <dt>CAPO learning rate</dt>
+                <dd>7 × 10⁻⁴</dd>
+              </div>
+              <div>
+                <dt>Relative eigenvalue cutoff</dt>
+                <dd>4 × 10⁻⁶</dd>
+              </div>
+              <div>
+                <dt>Independent runs</dt>
+                <dd>5</dd>
+              </div>
+              <div>
+                <dt>Hardware</dt>
+                <dd>Google Cloud TPU v4</dd>
+              </div>
+            </dl>
+          </article>
+          <h3 class="subhead">Results</h3>
+          <div class="grid2">
+            <article class="card">
+              <h3>CIFAR-10</h3>
+              <p>
+                <strong>80.53%</strong> server · <strong>71.48%</strong> mean client accuracy. The
+                server improves by 3.64 percentage points over AdaptiveFL, and mean client accuracy
+                by 3.42 points over FIARSE.
+              </p>
+            </article>
+            <article class="card">
+              <h3>CIFAR-100</h3>
+              <p>
+                <strong>41.07%</strong> server · <strong>36.66%</strong> mean client accuracy. At
+                round 50, CAPO reaches 33.05% server accuracy, compared with 27.94% without the
+                second-order optimizer.
+              </p>
+            </article>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Main experiment · CIFAR-10 and CIFAR-100 (%, mean over five runs)">
+            <table>
+              <caption>Main experiment · CIFAR-10 and CIFAR-100 (%, mean over five runs)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">CIFAR-10 client</th>
+                  <th scope="col">CIFAR-10 server</th>
+                  <th scope="col">CIFAR-100 client</th>
+                  <th scope="col">CIFAR-100 server</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">FedRolex</th>
+                  <td>37.72</td>
+                  <td>70.38</td>
+                  <td>13.95</td>
+                  <td>31.90</td>
+                </tr>
+                <tr>
+                  <th scope="row">AdaptiveFL</th>
+                  <td>67.99</td>
+                  <td>76.89</td>
+                  <td>33.30</td>
+                  <td>37.88</td>
+                </tr>
+                <tr>
+                  <th scope="row">FlexFL</th>
+                  <td>60.68</td>
+                  <td>75.41</td>
+                  <td>31.35</td>
+                  <td>38.30</td>
+                </tr>
+                <tr>
+                  <th scope="row">FIARSE</th>
+                  <td><u>68.06</u></td>
+                  <td>76.47</td>
+                  <td>35.43</td>
+                  <td>37.40</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedFit</th>
+                  <td>66.76</td>
+                  <td>74.45</td>
+                  <td>32.86</td>
+                  <td>37.99</td>
+                </tr>
+                <tr>
+                  <th scope="row">FedFIP</th>
+                  <td>51.26</td>
+                  <td>70.25</td>
+                  <td>20.13</td>
+                  <td>31.85</td>
+                </tr>
+                <tr>
+                  <th scope="row">CAPO (w/o optimizer)</th>
+                  <td>67.90</td>
+                  <td><u>79.17</u></td>
+                  <td><u>35.74</u></td>
+                  <td><u>38.95</u></td>
+                </tr>
+                <tr class="ours">
+                  <th scope="row">CAPO</th>
+                  <td><strong>71.48</strong></td>
+                  <td><strong>80.53</strong></td>
+                  <td><strong>36.66</strong></td>
+                  <td><strong>41.07</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Bold: highest; underline: second highest. FedFit results exclude the initial 300
+            mask-adjustment rounds.
+          </p>
+          <details>
+            <summary>Capacity-wise accuracy and additional α = 0.1 results</summary>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-10 · α = 0.3 · 500 rounds (%)">
+              <table>
+                <caption>CIFAR-10 · α = 0.3 · 500 rounds (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedRolex</th>
+                    <td>13.65</td>
+                    <td>26.98</td>
+                    <td>47.69</td>
+                    <td>62.58</td>
+                    <td>37.72</td>
+                    <td>70.38</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AdaptiveFL</th>
+                    <td>56.13</td>
+                    <td><strong>73.07</strong></td>
+                    <td><u>72.62</u></td>
+                    <td>70.12</td>
+                    <td>67.99</td>
+                    <td>76.89</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FlexFL</th>
+                    <td>55.81</td>
+                    <td>58.86</td>
+                    <td>62.48</td>
+                    <td>65.58</td>
+                    <td>60.68</td>
+                    <td>75.41</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FIARSE</th>
+                    <td><strong>64.61</strong></td>
+                    <td>70.42</td>
+                    <td>68.58</td>
+                    <td>68.63</td>
+                    <td><u>68.06</u></td>
+                    <td>76.47</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFit</th>
+                    <td>60.60</td>
+                    <td>67.76</td>
+                    <td>68.92</td>
+                    <td>69.74</td>
+                    <td>66.76</td>
+                    <td>74.45</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFIP</th>
+                    <td>32.95</td>
+                    <td>51.94</td>
+                    <td>58.00</td>
+                    <td>62.14</td>
+                    <td>51.26</td>
+                    <td>70.25</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>61.30</td>
+                    <td>68.74</td>
+                    <td>70.98</td>
+                    <td><u>70.58</u></td>
+                    <td>67.90</td>
+                    <td><u>79.17</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td><u>61.58</u></td>
+                    <td><u>72.95</u></td>
+                    <td><strong>75.05</strong></td>
+                    <td><strong>76.32</strong></td>
+                    <td><strong>71.48</strong></td>
+                    <td><strong>80.53</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-100 · α = 0.3 · 500 rounds (%)">
+              <table>
+                <caption>CIFAR-100 · α = 0.3 · 500 rounds (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedRolex</th>
+                    <td>1.33</td>
+                    <td>4.70</td>
+                    <td>20.34</td>
+                    <td>29.42</td>
+                    <td>13.95</td>
+                    <td>31.90</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AdaptiveFL</th>
+                    <td>25.01</td>
+                    <td><u>37.00</u></td>
+                    <td>36.45</td>
+                    <td>34.76</td>
+                    <td>33.30</td>
+                    <td>37.88</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FlexFL</th>
+                    <td>24.45</td>
+                    <td>31.12</td>
+                    <td>34.49</td>
+                    <td>35.36</td>
+                    <td>31.35</td>
+                    <td>38.30</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FIARSE</th>
+                    <td><strong>32.51</strong></td>
+                    <td>36.77</td>
+                    <td><u>37.68</u></td>
+                    <td>34.76</td>
+                    <td>35.43</td>
+                    <td>37.40</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFit</th>
+                    <td>27.86</td>
+                    <td>33.38</td>
+                    <td>35.24</td>
+                    <td>34.95</td>
+                    <td>32.86</td>
+                    <td>37.99</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFIP</th>
+                    <td>6.86</td>
+                    <td>18.20</td>
+                    <td>26.54</td>
+                    <td>28.92</td>
+                    <td>20.13</td>
+                    <td>31.85</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td><u>31.93</u></td>
+                    <td><u>37.00</u></td>
+                    <td>37.36</td>
+                    <td><u>36.66</u></td>
+                    <td><u>35.74</u></td>
+                    <td><u>38.95</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>31.12</td>
+                    <td><strong>37.23</strong></td>
+                    <td><strong>40.25</strong></td>
+                    <td><strong>38.04</strong></td>
+                    <td><strong>36.66</strong></td>
+                    <td><strong>41.07</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-10 · α = 0.1 · 500 rounds (%)">
+              <table>
+                <caption>CIFAR-10 · α = 0.1 · 500 rounds (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedRolex</th>
+                    <td>11.70</td>
+                    <td>18.98</td>
+                    <td>34.25</td>
+                    <td>52.50</td>
+                    <td>29.36</td>
+                    <td>62.97</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AdaptiveFL</th>
+                    <td>47.65</td>
+                    <td><u>65.73</u></td>
+                    <td>66.30</td>
+                    <td><u>64.18</u></td>
+                    <td>60.96</td>
+                    <td>71.67</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FlexFL</th>
+                    <td>44.57</td>
+                    <td>48.17</td>
+                    <td>51.53</td>
+                    <td>53.87</td>
+                    <td>49.53</td>
+                    <td>66.86</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FIARSE</th>
+                    <td><strong>54.85</strong></td>
+                    <td>62.47</td>
+                    <td>65.12</td>
+                    <td>62.94</td>
+                    <td><u>61.34</u></td>
+                    <td>70.18</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFit</th>
+                    <td>46.78</td>
+                    <td>54.00</td>
+                    <td>60.28</td>
+                    <td>61.34</td>
+                    <td>55.60</td>
+                    <td>64.44</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFIP</th>
+                    <td>26.92</td>
+                    <td>39.27</td>
+                    <td>48.39</td>
+                    <td>53.23</td>
+                    <td>41.95</td>
+                    <td>61.73</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>47.87</td>
+                    <td>54.87</td>
+                    <td><u>66.33</u></td>
+                    <td>62.80</td>
+                    <td>57.97</td>
+                    <td><u>73.02</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td><u>54.74</u></td>
+                    <td><strong>66.23</strong></td>
+                    <td><strong>75.92</strong></td>
+                    <td><strong>73.24</strong></td>
+                    <td><strong>67.53</strong></td>
+                    <td><strong>74.90</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-100 · α = 0.1 · 500 rounds (%)">
+              <table>
+                <caption>CIFAR-100 · α = 0.1 · 500 rounds (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FedRolex</th>
+                    <td>1.17</td>
+                    <td>3.18</td>
+                    <td>16.18</td>
+                    <td>25.45</td>
+                    <td>11.49</td>
+                    <td>29.49</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AdaptiveFL</th>
+                    <td>20.76</td>
+                    <td><strong>31.56</strong></td>
+                    <td>32.46</td>
+                    <td>30.64</td>
+                    <td>28.85</td>
+                    <td>35.67</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FlexFL</th>
+                    <td>19.98</td>
+                    <td>24.91</td>
+                    <td>30.64</td>
+                    <td>32.03</td>
+                    <td>26.89</td>
+                    <td>37.36</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FIARSE</th>
+                    <td><strong>27.35</strong></td>
+                    <td>30.55</td>
+                    <td>34.35</td>
+                    <td>30.30</td>
+                    <td>30.64</td>
+                    <td>35.83</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFit</th>
+                    <td>21.98</td>
+                    <td>26.86</td>
+                    <td>31.74</td>
+                    <td>30.35</td>
+                    <td>27.73</td>
+                    <td>35.89</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FedFIP</th>
+                    <td>5.47</td>
+                    <td>14.57</td>
+                    <td>22.82</td>
+                    <td>25.73</td>
+                    <td>17.15</td>
+                    <td>29.79</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td><u>25.94</u></td>
+                    <td><u>31.14</u></td>
+                    <td><strong>34.78</strong></td>
+                    <td><u>32.31</u></td>
+                    <td><strong>31.04</strong></td>
+                    <td><u>37.66</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>25.69</td>
+                    <td>29.86</td>
+                    <td><u>34.69</u></td>
+                    <td><strong>32.80</strong></td>
+                    <td><u>30.76</u></td>
+                    <td><strong>38.11</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig2.png" alt="CAPO server and mean client learning curves." loading="lazy">
+            <figcaption class="figure-caption">CAPO server and mean client learning curves.</figcaption>
+          </figure>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig3.png" alt="CAPO capacity-wise learning curves." loading="lazy">
+            <figcaption class="figure-caption">CAPO capacity-wise learning curves.</figcaption>
+          </figure>
+          <h3 class="subhead">Curvature and communication analysis</h3>
+          <p>
+            On CIFAR-100, synthetic Gaussian calibration and a proxy containing 1% of real training
+            data produce comparable learning performance when evaluated without second-order client
+            optimization.
+          </p>
+          <p>
+            CAPO’s compact representation requires approximately 50,450 stored FP32 elements,
+            compared with 94.04 million for K-FAC and 11.22 million for Diagonal Fisher in the
+            thesis’s CIFAR-100 ResNet-18 implementation.
+          </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Curvature representation size · FP32">
+            <table>
+              <caption>Curvature representation size · FP32</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Elements</th>
+                  <th scope="col">Size (MiB)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="ours">
+                  <th scope="row">CAPO</th>
+                  <td>50,450</td>
+                  <td>0.192</td>
+                </tr>
+                <tr>
+                  <th scope="row">K-FAC</th>
+                  <td>94,040,000</td>
+                  <td>358.73</td>
+                </tr>
+                <tr>
+                  <th scope="row">Diagonal Fisher</th>
+                  <td>11,220,000</td>
+                  <td>42.80</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Total downlink relative to submodel-only transmission">
+            <table>
+              <caption>Total downlink relative to submodel-only transmission</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">1/64</th>
+                  <th scope="col">1/16</th>
+                  <th scope="col">1/4</th>
+                  <th scope="col">1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">CAPO (w/o optimizer)</th>
+                  <td>1.00×</td>
+                  <td>1.00×</td>
+                  <td>1.00×</td>
+                  <td>1.00×</td>
+                </tr>
+                <tr class="ours">
+                  <th scope="row">CAPO</th>
+                  <td>1.27×</td>
+                  <td>1.07×</td>
+                  <td>1.02×</td>
+                  <td>1.005×</td>
+                </tr>
+                <tr>
+                  <th scope="row">Diagonal Fisher</th>
+                  <td>2.00×</td>
+                  <td>2.00×</td>
+                  <td>2.00×</td>
+                  <td>2.00×</td>
+                </tr>
+                <tr>
+                  <th scope="row">K-FAC</th>
+                  <td>509.97×</td>
+                  <td>133.40×</td>
+                  <td>34.44×</td>
+                  <td>9.38×</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Downlink values are reported in the thesis and include the submodel plus the curvature
+            representation required for optimization. They are not end-to-end network traffic
+            measurements.
+          </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig4.png" alt="Synthetic versus real calibration data." loading="lazy">
+            <figcaption class="figure-caption">Synthetic versus real calibration data.</figcaption>
+          </figure>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig5.png" alt="Comparison of curvature estimation methods." loading="lazy">
+            <figcaption class="figure-caption">Comparison of curvature estimation methods.</figcaption>
+          </figure>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/hessian_approximation_structures.png" alt="Curvature approximation structures for ResNet-18." loading="lazy">
+            <figcaption class="figure-caption">Curvature approximation structures for ResNet-18.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- INTEGRATION SECTION -->
+      <section class="section" id="integration" aria-labelledby="integration-title">
+        <div class="section-head">
+          <div class="section-no">05 / Integration</div>
+          <div class="section-title">
+            <h2 id="integration-title">CAO + CAPO</h2>
+            <p>Jointly addressing data and model heterogeneity.</p>
+          </div>
+        </div>
+        <div class="content">
+          <p>
+            CAO+CAPO combines independent OvR heads and class-wise aggregation with curvature-aware
+            submodel extraction and second-order optimization. The comparison isolates the
+            contribution of CAO and the second-order optimizer using four variants only.
+          </p>
+          <div class="grid2">
+            <article class="card">
+              <h3>Class awareness</h3>
+              <p>CAPO → CAO+CAPO: independent heads adapt to local class availability.</p>
+            </article>
+            <article class="card">
+              <h3>Optimizer ablation</h3>
+              <p>Each approach is evaluated with second-order optimization and without it (SGD).</p>
+            </article>
+          </div>
+          <h3 class="subhead">Interactive experimental results</h3>
+          <p class="muted">
+            Select a dataset and data heterogeneity setting to explore actual results from the four
+            supplied CSV files. Main experiments use α = 0.3; appendix experiments use α = 0.1.
+          </p>
+          <div class="controls">
+            <div class="control">
+              <label for="dataset">Dataset</label>
+              <select id="dataset">
+                <option value="10">CIFAR-10</option>
+                <option value="100">CIFAR-100</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="alpha">Dirichlet parameter</label>
+              <select id="alpha">
+                <option value="03">α = 0.3 · Main</option>
+                <option value="01">α = 0.1 · Appendix</option>
+              </select>
+            </div>
+          </div>
+          <div id="integration-summary" class="result-callout" aria-live="polite">CIFAR-10, α = 0.3: CAO+CAPO reaches 80.76% server and 76.69% mean client accuracy.</div>
+          <div id="integration-table">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-10 · α = 0.3 · Round 500 (%)">
+              <table>
+                <caption>CIFAR-10 · α = 0.3 · Round 500 (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>61.30</td>
+                    <td>68.74</td>
+                    <td>70.98</td>
+                    <td>70.58</td>
+                    <td>67.90</td>
+                    <td>79.17</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>61.58</td>
+                    <td>72.95</td>
+                    <td>75.05</td>
+                    <td>76.32</td>
+                    <td>71.48</td>
+                    <td>80.53</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAO+CAPO (w/o optimizer)</th>
+                    <td><u>68.50</u></td>
+                    <td><u>74.69</u></td>
+                    <td><u>77.73</u></td>
+                    <td><u>78.86</u></td>
+                    <td><u>74.94</u></td>
+                    <td><u>80.61</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO+CAPO</th>
+                    <td><strong>69.22</strong></td>
+                    <td><strong>77.42</strong></td>
+                    <td><strong>79.43</strong></td>
+                    <td><strong>80.69</strong></td>
+                    <td><strong>76.69</strong></td>
+                    <td><strong>80.76</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="table-note">
+            Bold: highest; underline: second highest. All values are means over five independent
+            runs. Client accuracy at each capacity is reported separately.
+          </p>
+          <div class="chart-legend">
+            <span><i class="dashed" style="border-color:#4e79a7"></i>CAPO (w/o optimizer)</span>
+            <span><i style="border-color:#4e79a7"></i>CAPO</span>
+            <span><i class="dashed" style="border-color:#b56b35"></i>CAO+CAPO (w/o optimizer)</span>
+            <span><i style="border-color:#b56b35"></i>CAO+CAPO</span>
+          </div>
+          <div class="grid2">
+            <div class="chart-card">
+              <h4>Server accuracy (%)</h4>
+              <svg id="server-chart" viewBox="0 0 440 270" role="img" aria-label="Server accuracy learning curves"></svg>
+            </div>
+            <div class="chart-card">
+              <h4>Mean client accuracy (%)</h4>
+              <svg id="client-chart" viewBox="0 0 440 270" role="img" aria-label="Mean client accuracy learning curves"></svg>
+            </div>
+          </div>
+          <p class="note">
+            Curves show the mean at round 1 and every fifth round through round 500. No smoothing or
+            interpolation of missing values is applied; standard-deviation bands are omitted.
+          </p>
+          <noscript>
+            <p class="note">
+              JavaScript is required for interactive curves and dataset selection. The default table
+              above and all final results below remain available.
+            </p>
+          </noscript>
+          <details>
+            <summary>All final integration results (main and appendix)</summary>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-10 · α = 0.3 · Round 500 (%)">
+              <table>
+                <caption>CIFAR-10 · α = 0.3 · Round 500 (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>61.30</td>
+                    <td>68.74</td>
+                    <td>70.98</td>
+                    <td>70.58</td>
+                    <td>67.90</td>
+                    <td>79.17</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>61.58</td>
+                    <td>72.95</td>
+                    <td>75.05</td>
+                    <td>76.32</td>
+                    <td>71.48</td>
+                    <td>80.53</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAO+CAPO (w/o optimizer)</th>
+                    <td><u>68.50</u></td>
+                    <td><u>74.69</u></td>
+                    <td><u>77.73</u></td>
+                    <td><u>78.86</u></td>
+                    <td><u>74.94</u></td>
+                    <td><u>80.61</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO+CAPO</th>
+                    <td><strong>69.22</strong></td>
+                    <td><strong>77.42</strong></td>
+                    <td><strong>79.43</strong></td>
+                    <td><strong>80.69</strong></td>
+                    <td><strong>76.69</strong></td>
+                    <td><strong>80.76</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-100 · α = 0.3 · Round 500 (%)">
+              <table>
+                <caption>CIFAR-100 · α = 0.3 · Round 500 (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>31.93</td>
+                    <td>37.00</td>
+                    <td>37.36</td>
+                    <td>36.66</td>
+                    <td>35.74</td>
+                    <td>38.95</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>31.12</td>
+                    <td>37.23</td>
+                    <td>40.25</td>
+                    <td>38.04</td>
+                    <td>36.66</td>
+                    <td><strong>41.07</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAO+CAPO (w/o optimizer)</th>
+                    <td><strong>46.85</strong></td>
+                    <td><strong>52.27</strong></td>
+                    <td><strong>53.97</strong></td>
+                    <td><strong>53.03</strong></td>
+                    <td><strong>51.53</strong></td>
+                    <td>39.79</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO+CAPO</th>
+                    <td><u>46.55</u></td>
+                    <td><u>52.22</u></td>
+                    <td><u>53.43</u></td>
+                    <td><u>52.55</u></td>
+                    <td><u>51.19</u></td>
+                    <td><u>40.27</u></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-10 · α = 0.1 · Round 500 (%)">
+              <table>
+                <caption>CIFAR-10 · α = 0.1 · Round 500 (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>47.87</td>
+                    <td>54.87</td>
+                    <td>66.33</td>
+                    <td>62.80</td>
+                    <td>57.97</td>
+                    <td>73.02</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>54.74</td>
+                    <td>66.23</td>
+                    <td>75.92</td>
+                    <td>73.24</td>
+                    <td>67.53</td>
+                    <td>74.90</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAO+CAPO (w/o optimizer)</th>
+                    <td><u>66.13</u></td>
+                    <td><u>69.10</u></td>
+                    <td><u>81.20</u></td>
+                    <td><u>76.93</u></td>
+                    <td><u>73.34</u></td>
+                    <td><u>75.64</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO+CAPO</th>
+                    <td><strong>72.46</strong></td>
+                    <td><strong>77.21</strong></td>
+                    <td><strong>84.06</strong></td>
+                    <td><strong>81.67</strong></td>
+                    <td><strong>78.85</strong></td>
+                    <td><strong>77.16</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="CIFAR-100 · α = 0.1 · Round 500 (%)">
+              <table>
+                <caption>CIFAR-100 · α = 0.1 · Round 500 (%)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">1/64</th>
+                    <th scope="col">1/16</th>
+                    <th scope="col">1/4</th>
+                    <th scope="col">1</th>
+                    <th scope="col">Mean client</th>
+                    <th scope="col">Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">CAPO (w/o optimizer)</th>
+                    <td>25.94</td>
+                    <td>31.14</td>
+                    <td>34.78</td>
+                    <td>32.31</td>
+                    <td>31.04</td>
+                    <td><u>37.66</u></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAPO</th>
+                    <td>25.69</td>
+                    <td>29.86</td>
+                    <td>34.69</td>
+                    <td>32.80</td>
+                    <td>30.76</td>
+                    <td><strong>38.11</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAO+CAPO (w/o optimizer)</th>
+                    <td><u>46.46</u></td>
+                    <td><u>52.21</u></td>
+                    <td><strong>55.34</strong></td>
+                    <td><strong>53.44</strong></td>
+                    <td><strong>51.86</strong></td>
+                    <td>35.72</td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">CAO+CAPO</th>
+                    <td><strong>46.74</strong></td>
+                    <td><strong>52.62</strong></td>
+                    <td><u>55.10</u></td>
+                    <td><u>52.52</u></td>
+                    <td><u>51.75</u></td>
+                    <td>36.45</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <h3 class="subhead">Key findings</h3>
+          <div class="grid2">
+            <article class="card">
+              <h3>α = 0.3 · Main experiments</h3>
+              <p>
+                On CIFAR-10, CAO+CAPO improves server accuracy by 0.23 percentage points and mean
+                client accuracy by 5.21 points over CAPO. On CIFAR-100, mean client accuracy
+                improves by 14.53 points, while server accuracy decreases by 0.80 points.
+              </p>
+            </article>
+            <article class="card">
+              <h3>α = 0.1 · Additional experiments</h3>
+              <p>
+                CAO+CAPO improves mean client accuracy over CAPO by 11.32 points on CIFAR-10 and
+                20.99 points on CIFAR-100. Server accuracy improves by 2.26 points on CIFAR-10 but
+                decreases by 1.66 points on CIFAR-100.
+              </p>
+            </article>
+          </div>
+          <p class="note">
+            The integrated variants achieve higher reported client accuracy across all four capacity
+            levels than their corresponding CAPO variants. The precise client label-space evaluation
+            protocol should be documented with the final release; the CSV files do not establish
+            whether identical label spaces were used.
+          </p>
+        </div>
+      </section>
+      <!-- CONCLUSION SECTION -->
+      <section class="section" id="conclusion" aria-labelledby="conclusion-title">
+        <div class="section-head">
+          <div class="section-no">06 / Findings</div>
+          <div class="section-title">
+            <h2 id="conclusion-title">Conclusion &amp; future work</h2>
+            <p>Adapting model assignment, training, and aggregation to each client.</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="grid3">
+            <article class="card">
+              <h3>Class-aware learning</h3>
+              <p>
+                CAO improves server accuracy under extreme label heterogeneity, maintains
+                competitive personalization, and supports flexible class expansion.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Curvature-aware learning</h3>
+              <p>
+                CAPO improves server and mean client accuracy in the reported main experiments and
+                accelerates early convergence while reducing the curvature communication burden.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Joint adaptation</h3>
+              <p>
+                Integrating the methods yields substantial reported client accuracy gains across
+                heterogeneous model capacities, with a server accuracy trade-off on CIFAR-100.
+              </p>
+            </article>
+          </div>
+          <h3 class="subhead">Future directions</h3>
+          <div class="grid2">
+            <article class="card">
+              <h3>CAO</h3>
+              <p>
+                Explore hybrid softmax–OvR objectives, more complex class distributions, larger
+                client populations, and continuous class-incremental learning.
+              </p>
+            </article>
+            <article class="card">
+              <h3>CAPO</h3>
+              <p>
+                Investigate alternative synthetic inputs, adaptive curvature estimation during local
+                training, and extensions to diverse architectures and larger-scale FL environments.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- RESOURCES SECTION -->
+      <section class="section" id="resources" aria-labelledby="resources-title">
+        <div class="section-head">
+          <div class="section-no">07 / Archive</div>
+          <div class="section-title">
+            <h2 id="resources-title">Resources &amp; references</h2>
+            <p>Research materials and selected foundational work.</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="resource">
+            <div>
+              <h3>Thesis PDF</h3>
+              <p>The final manuscript will be linked when available.</p>
+            </div>
+            <span class="status">Not yet published here</span>
+          </div>
+          <div class="resource">
+            <div>
+              <h3>Presentation</h3>
+              <p>Thesis defense slides and supporting materials.</p>
+            </div>
+            <span class="status">Link pending</span>
+          </div>
+          <div class="resource">
+            <div>
+              <h3>Source code</h3>
+              <p>Implementation and reproducibility instructions.</p>
+            </div>
+            <span class="status">Link pending</span>
+          </div>
+          <div class="resource">
+            <div>
+              <h3>Integrated experiment results</h3>
+              <p>Four CSV-derived learning curves and final accuracy tables are embedded on this page.</p>
+            </div>
+            <a href="#integration">View results ↑</a>
+          </div>
+          <h3 class="subhead">Selected references</h3>
+          <ol class="references">
+            <li>
+              McMahan et al. (2017). Communication-Efficient Learning of Deep Networks from
+              Decentralized Data (FedAvg). <a href="https://arxiv.org/abs/1602.05629">Paper</a>
+            </li>
+            <li>
+              Li et al. (2020). Federated Optimization in Heterogeneous Networks (FedProx).
+              <a href="https://arxiv.org/abs/1812.06127">Paper</a>
+            </li>
+            <li>
+              Collins et al. (2021). Exploiting Shared Representations for Personalized Federated
+              Learning (FedRep). <a href="https://arxiv.org/abs/2102.07078">Paper</a>
+            </li>
+            <li>
+              Diao et al. (2021). HeteroFL: Computation and Communication Efficient Federated
+              Learning for Heterogeneous Clients.
+              <a href="https://arxiv.org/abs/2010.01264">Paper</a>
+            </li>
+            <li>LeCun et al. (1989). Optimal Brain Damage.</li>
+            <li>
+              Martens and Grosse (2015). Optimizing Neural Networks with Kronecker-factored
+              Approximate Curvature. <a href="https://arxiv.org/abs/1503.05671">Paper</a>
+            </li>
+            <li>
+              He et al. (2016). Deep Residual Learning for Image Recognition.
+              <a href="https://arxiv.org/abs/1512.03385">Paper</a>
+            </li>
+          </ol>
+          <p class="note">The final thesis contains the complete bibliography.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong>Youngtae Goh · Master’s Thesis</strong>
+          <p>Pusan National University | Adaptive federated learning under data and model heterogeneity.</p>
+        </div>
+        <a href="#home">Back to top ↑</a>
       </div>
-      <div class="content-offset resource-list">
-        <div class="resource"><div><h3>Thesis PDF</h3><p>최종 학위논문 원문을 연결합니다.</p></div><span>Coming soon</span></div>
-        <div class="resource"><div><h3>Presentation</h3><p>발표 슬라이드 또는 포스터를 연결합니다.</p></div><span>Coming soon</span></div>
-        <div class="resource"><div><h3>Source Code</h3><p>GitHub 저장소와 실행 방법을 연결합니다.</p></div><span>Coming soon</span></div>
-        <div class="resource"><div><h3>References</h3><p>핵심 참고문헌과 관련 연구 목록을 정리합니다.</p></div><span>To be added</span></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <strong>Youngtae Goh · Thesis Website</strong>
-        <p>연구 내용이 확정되는 순서에 맞춰 제목, 초록, 방법, 결과와 자료를 단계적으로 채워갈 수 있는 학위논문 홈페이지입니다.</p>
-      </div>
-      <small>Last updated · 2026.09</small>
-    </div>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector('.menu-button');
-    const navLinks = document.querySelector('.nav-links');
-    const links = [...document.querySelectorAll('.nav-links a')];
-    const sections = [...document.querySelectorAll('main section[id]')];
-    const progress = document.querySelector('.progress');
-
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
-    });
-
-    links.forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', '메뉴 열기');
-    }));
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+    </footer>
+    <script>
+      const menu = document.querySelector('.menu-button'), nav = document.querySelector('.nav-links');
+      menu.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menu.setAttribute('aria-expanded', String(open));
+        menu.textContent = open ? 'Close' : 'Menu';
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
-
-    const updateScrollState = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-
-      let current = 'home';
-      sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 150) current = section.id;
+      const links = [...nav.querySelectorAll('a')];
+      links.forEach(a => a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+        menu.textContent = 'Menu';
+      }));
+      function scrollState() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        document.querySelector('.progress').style.width = (max > 0 ? 100 * scrollY / max : 0) + '%';
+        let active = 'home';
+        document.querySelectorAll('main section[id]').forEach(s => {
+          if (s.getBoundingClientRect().top < 150)
+            active = s.id;
+        });
+        links.forEach(l => {
+          const yes = l.hash === '#' + active;
+          l.classList.toggle('active', yes);
+          if (yes)
+            l.setAttribute('aria-current', 'location');
+          else
+            l.removeAttribute('aria-current');
+        });
+      }
+      addEventListener('scroll', scrollState, { passive: true });
+      addEventListener('resize', scrollState);
+      scrollState();
+      // Optional original figures appear only when the corresponding local files exist.
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.addEventListener('load', () => {
+          img.closest('figure').hidden = false;
+        });
+        img.addEventListener('error', () => {
+          img.closest('figure').hidden = true;
+        });
+        img.src = img.dataset.localSrc;
       });
-      links.forEach(link => {
-        const target = link.getAttribute('href').slice(1);
-        link.classList.toggle('active', target === current || (target === 'home' && current === 'abstract'));
-      });
-    };
-
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-  </script>
-</body>
+      const DATA = {
+        "03-10": {
+          "final": [
+            [61.3, 68.74, 70.98, 70.58, 67.9, 79.17],
+            [61.58, 72.95, 75.05, 76.32, 71.48, 80.53],
+            [68.5, 74.69, 77.73, 78.86, 74.94, 80.61],
+            [69.22, 77.42, 79.43, 80.69, 76.69, 80.76]
+          ],
+          "curves": [
+            [
+              [1, 11.39, 11.63],
+              [5, 22.224, 27.002],
+              [10, 28.684, 35.936],
+              [15, 34.706, 42.724],
+              [20, 37.262, 47.618],
+              [25, 41.052, 51.972],
+              [30, 42.57, 54.958],
+              [35, 44.998, 59.6],
+              [40, 46.256, 58.358],
+              [45, 48.15, 61.998],
+              [50, 48.086, 61.8],
+              [55, 49.658, 62.388],
+              [60, 49.942, 63.506],
+              [65, 52.058, 65.278],
+              [70, 52.072, 66.424],
+              [75, 52.472, 65.492],
+              [80, 53.894, 66.402],
+              [85, 53.816, 66.466],
+              [90, 54.996, 68.866],
+              [95, 56.034, 69.632],
+              [100, 55.852, 69.798],
+              [105, 57.146, 71.848],
+              [110, 56.972, 70.666],
+              [115, 57.204, 70.416],
+              [120, 58.374, 72.272],
+              [125, 57.526, 71.598],
+              [130, 58.606, 73.368],
+              [135, 58.876, 72.172],
+              [140, 59.14, 71.852],
+              [145, 59.63, 72.444],
+              [150, 59.052, 71.104],
+              [155, 60.956, 74.244],
+              [160, 60.244, 73.652],
+              [165, 60.752, 74.48],
+              [170, 61.01, 72.956],
+              [175, 60.034, 70.486],
+              [180, 60.592, 72.46],
+              [185, 60.75, 72.52],
+              [190, 61.04, 73.448],
+              [195, 61.704, 75.242],
+              [200, 62.38, 75.228],
+              [205, 62.68, 74.284],
+              [210, 62.178, 75.476],
+              [215, 62.586, 75.554],
+              [220, 63.202, 76.034],
+              [225, 62.788, 76.094],
+              [230, 63.0, 75.646],
+              [235, 62.954, 75.298],
+              [240, 62.364, 75.028],
+              [245, 62.692, 75.008],
+              [250, 62.886, 75.254],
+              [255, 63.456, 75.892],
+              [260, 63.484, 75.856],
+              [265, 63.396, 75.666],
+              [270, 63.69, 76.168],
+              [275, 63.724, 76.316],
+              [280, 64.2, 76.996],
+              [285, 64.464, 77.218],
+              [290, 64.274, 76.866],
+              [295, 64.472, 76.96],
+              [300, 64.468, 76.424],
+              [305, 64.992, 78.304],
+              [310, 65.434, 77.658],
+              [315, 64.582, 78.266],
+              [320, 65.072, 77.014],
+              [325, 65.12, 77.792],
+              [330, 64.774, 76.67],
+              [335, 65.166, 77.48],
+              [340, 65.588, 78.586],
+              [345, 64.864, 76.576],
+              [350, 65.61, 77.018],
+              [355, 65.708, 78.056],
+              [360, 65.612, 78.616],
+              [365, 66.34, 78.886],
+              [370, 65.962, 77.966],
+              [375, 65.312, 77.642],
+              [380, 65.81, 78.12],
+              [385, 66.204, 78.618],
+              [390, 66.534, 78.808],
+              [395, 66.3, 78.766],
+              [400, 66.548, 78.788],
+              [405, 67.064, 79.308],
+              [410, 65.578, 76.828],
+              [415, 67.048, 78.478],
+              [420, 66.036, 78.158],
+              [425, 66.25, 78.204],
+              [430, 66.656, 78.024],
+              [435, 66.684, 78.584],
+              [440, 67.134, 78.68],
+              [445, 67.294, 79.418],
+              [450, 67.1, 78.538],
+              [455, 66.99, 78.496],
+              [460, 67.494, 79.622],
+              [465, 67.672, 79.526],
+              [470, 67.226, 78.398],
+              [475, 67.088, 79.352],
+              [480, 67.528, 78.58],
+              [485, 67.812, 79.72],
+              [490, 68.322, 79.246],
+              [495, 67.48, 78.794],
+              [500, 67.898, 79.174]
+            ],
+            [
+              [1, 14.106, 15.21],
+              [5, 27.01, 34.366],
+              [10, 34.296, 41.252],
+              [15, 41.318, 51.368],
+              [20, 44.856, 56.47],
+              [25, 48.534, 59.818],
+              [30, 49.484, 63.592],
+              [35, 50.826, 65.434],
+              [40, 52.518, 63.914],
+              [45, 54.626, 68.012],
+              [50, 54.284, 67.052],
+              [55, 56.416, 68.644],
+              [60, 57.076, 69.586],
+              [65, 58.342, 70.95],
+              [70, 58.2, 71.622],
+              [75, 58.312, 69.974],
+              [80, 60.01, 71.346],
+              [85, 59.204, 70.846],
+              [90, 60.924, 72.946],
+              [95, 61.2, 72.714],
+              [100, 61.788, 74.114],
+              [105, 62.284, 75.572],
+              [110, 62.376, 74.706],
+              [115, 62.544, 74.814],
+              [120, 63.62, 76.036],
+              [125, 62.74, 73.99],
+              [130, 64.212, 77.052],
+              [135, 63.622, 75.726],
+              [140, 64.462, 75.408],
+              [145, 64.668, 76.886],
+              [150, 63.648, 73.492],
+              [155, 65.556, 77.194],
+              [160, 64.904, 76.062],
+              [165, 65.544, 77.594],
+              [170, 65.256, 75.058],
+              [175, 65.134, 75.34],
+              [180, 65.352, 74.822],
+              [185, 65.536, 75.54],
+              [190, 66.1, 77.516],
+              [195, 66.122, 78.33],
+              [200, 66.536, 77.834],
+              [205, 67.026, 78.032],
+              [210, 66.804, 78.342],
+              [215, 67.092, 78.996],
+              [220, 67.266, 78.938],
+              [225, 67.102, 77.832],
+              [230, 67.116, 77.814],
+              [235, 67.446, 77.592],
+              [240, 66.978, 77.636],
+              [245, 67.048, 77.812],
+              [250, 67.8, 78.296],
+              [255, 67.526, 78.448],
+              [260, 67.638, 78.496],
+              [265, 67.854, 78.262],
+              [270, 67.94, 78.652],
+              [275, 67.946, 78.24],
+              [280, 68.988, 79.71],
+              [285, 68.548, 78.764],
+              [290, 68.2, 79.29],
+              [295, 68.64, 79.176],
+              [300, 69.028, 79.01],
+              [305, 69.05, 80.106],
+              [310, 69.45, 80.13],
+              [315, 68.988, 80.184],
+              [320, 69.392, 79.184],
+              [325, 69.138, 79.634],
+              [330, 68.926, 79.34],
+              [335, 69.444, 79.34],
+              [340, 69.52, 80.582],
+              [345, 69.092, 79.198],
+              [350, 69.288, 79.376],
+              [355, 69.81, 79.718],
+              [360, 70.198, 80.476],
+              [365, 70.242, 80.196],
+              [370, 69.784, 79.494],
+              [375, 69.532, 79.664],
+              [380, 70.04, 79.868],
+              [385, 70.126, 80.512],
+              [390, 69.956, 79.814],
+              [395, 70.232, 80.42],
+              [400, 70.622, 80.77],
+              [405, 70.412, 80.438],
+              [410, 69.968, 78.598],
+              [415, 70.432, 79.658],
+              [420, 70.578, 79.742],
+              [425, 69.998, 79.434],
+              [430, 70.776, 80.504],
+              [435, 70.896, 80.522],
+              [440, 70.908, 80.484],
+              [445, 71.4, 80.9],
+              [450, 71.092, 80.544],
+              [455, 70.918, 79.362],
+              [460, 71.07, 80.518],
+              [465, 71.11, 80.902],
+              [470, 71.156, 80.104],
+              [475, 70.736, 80.376],
+              [480, 71.172, 79.674],
+              [485, 71.538, 81.13],
+              [490, 71.918, 80.138],
+              [495, 71.172, 80.514],
+              [500, 71.476, 80.534]
+            ],
+            [
+              [1, 20.996, 15.246],
+              [5, 35.38, 31.982],
+              [10, 41.2, 39.28],
+              [15, 46.658, 45.108],
+              [20, 49.276, 49.892],
+              [25, 51.492, 53.198],
+              [30, 52.96, 55.588],
+              [35, 55.204, 59.584],
+              [40, 55.794, 58.486],
+              [45, 57.994, 62.372],
+              [50, 58.094, 62.514],
+              [55, 59.446, 63.376],
+              [60, 59.506, 64.01],
+              [65, 61.278, 67.2],
+              [70, 61.974, 68.23],
+              [75, 62.482, 67.238],
+              [80, 63.27, 68.762],
+              [85, 62.726, 66.97],
+              [90, 63.63, 69.108],
+              [95, 64.858, 70.558],
+              [100, 64.428, 70.814],
+              [105, 65.36, 71.956],
+              [110, 65.828, 71.938],
+              [115, 65.556, 71.016],
+              [120, 66.736, 73.28],
+              [125, 66.174, 72.59],
+              [130, 67.058, 74.154],
+              [135, 67.404, 74.192],
+              [140, 67.434, 73.492],
+              [145, 68.56, 74.51],
+              [150, 67.408, 71.216],
+              [155, 68.706, 75.47],
+              [160, 68.4, 74.49],
+              [165, 69.052, 76.052],
+              [170, 68.704, 73.088],
+              [175, 68.722, 73.348],
+              [180, 68.104, 72.692],
+              [185, 69.23, 74.776],
+              [190, 69.334, 76.136],
+              [195, 69.282, 76.714],
+              [200, 69.672, 76.098],
+              [205, 70.668, 76.524],
+              [210, 69.936, 76.354],
+              [215, 70.374, 77.256],
+              [220, 71.204, 77.49],
+              [225, 70.39, 77.262],
+              [230, 70.66, 76.992],
+              [235, 70.848, 76.86],
+              [240, 70.514, 76.588],
+              [245, 70.56, 76.48],
+              [250, 71.03, 76.786],
+              [255, 71.156, 77.494],
+              [260, 71.094, 77.566],
+              [265, 71.238, 77.428],
+              [270, 71.284, 78.054],
+              [275, 71.092, 77.368],
+              [280, 72.184, 78.844],
+              [285, 72.35, 78.144],
+              [290, 71.864, 78.732],
+              [295, 72.022, 78.278],
+              [300, 71.814, 77.51],
+              [305, 72.756, 79.846],
+              [310, 72.706, 79.404],
+              [315, 72.488, 79.442],
+              [320, 72.678, 78.734],
+              [325, 72.774, 79.382],
+              [330, 72.44, 78.696],
+              [335, 72.87, 78.998],
+              [340, 73.842, 80.794],
+              [345, 72.68, 78.182],
+              [350, 72.688, 78.572],
+              [355, 73.65, 79.15],
+              [360, 73.346, 80.296],
+              [365, 73.874, 80.59],
+              [370, 73.252, 79.554],
+              [375, 73.368, 79.886],
+              [380, 73.546, 79.452],
+              [385, 73.768, 80.222],
+              [390, 74.042, 80.168],
+              [395, 73.92, 80.578],
+              [400, 74.06, 81.088],
+              [405, 74.104, 81.136],
+              [410, 73.352, 78.288],
+              [415, 74.428, 79.984],
+              [420, 73.464, 79.35],
+              [425, 73.962, 79.846],
+              [430, 74.09, 80.868],
+              [435, 73.942, 80.388],
+              [440, 74.522, 80.994],
+              [445, 74.198, 80.754],
+              [450, 74.614, 80.978],
+              [455, 74.702, 80.06],
+              [460, 74.808, 81.524],
+              [465, 74.748, 81.548],
+              [470, 74.98, 80.742],
+              [475, 74.48, 80.982],
+              [480, 74.562, 79.934],
+              [485, 74.936, 81.98],
+              [490, 74.948, 79.63],
+              [495, 74.602, 80.908],
+              [500, 74.944, 80.612]
+            ],
+            [
+              [1, 22.366, 15.91],
+              [5, 36.872, 33.046],
+              [10, 44.738, 42.656],
+              [15, 50.242, 50.19],
+              [20, 52.704, 55.576],
+              [25, 55.436, 58.506],
+              [30, 57.18, 62.116],
+              [35, 58.55, 63.214],
+              [40, 59.626, 62.976],
+              [45, 62.202, 66.598],
+              [50, 61.672, 65.916],
+              [55, 63.384, 67.11],
+              [60, 63.8, 69.342],
+              [65, 64.8, 70.716],
+              [70, 66.068, 72.148],
+              [75, 65.986, 69.908],
+              [80, 67.11, 71.918],
+              [85, 66.066, 69.786],
+              [90, 67.404, 71.73],
+              [95, 68.216, 72.284],
+              [100, 67.884, 73.512],
+              [105, 69.378, 74.748],
+              [110, 69.56, 74.192],
+              [115, 69.572, 74.438],
+              [120, 70.188, 75.21],
+              [125, 69.616, 74.02],
+              [130, 70.532, 76.554],
+              [135, 70.444, 75.964],
+              [140, 71.092, 75.876],
+              [145, 71.716, 76.626],
+              [150, 70.95, 73.378],
+              [155, 71.592, 76.674],
+              [160, 71.978, 76.262],
+              [165, 72.114, 77.354],
+              [170, 72.002, 74.844],
+              [175, 71.986, 76.068],
+              [180, 71.85, 74.758],
+              [185, 72.458, 76.048],
+              [190, 72.266, 77.356],
+              [195, 72.37, 78.132],
+              [200, 72.608, 77.28],
+              [205, 73.294, 78.094],
+              [210, 72.842, 78.392],
+              [215, 73.062, 78.256],
+              [220, 73.628, 78.056],
+              [225, 73.132, 78.128],
+              [230, 73.758, 78.718],
+              [235, 73.418, 77.672],
+              [240, 73.444, 77.688],
+              [245, 73.076, 77.512],
+              [250, 73.816, 77.832],
+              [255, 73.594, 78.45],
+              [260, 73.842, 78.338],
+              [265, 73.844, 78.474],
+              [270, 73.866, 78.68],
+              [275, 73.958, 78.088],
+              [280, 74.802, 80.148],
+              [285, 74.906, 79.992],
+              [290, 74.178, 79.688],
+              [295, 74.64, 79.162],
+              [300, 74.474, 79.14],
+              [305, 75.444, 80.622],
+              [310, 75.412, 80.32],
+              [315, 75.132, 80.36],
+              [320, 75.146, 79.558],
+              [325, 75.33, 79.768],
+              [330, 74.742, 79.758],
+              [335, 75.416, 79.38],
+              [340, 76.004, 80.968],
+              [345, 75.142, 78.712],
+              [350, 75.318, 79.582],
+              [355, 75.862, 79.972],
+              [360, 75.58, 80.638],
+              [365, 75.762, 81.236],
+              [370, 75.692, 80.166],
+              [375, 75.628, 80.234],
+              [380, 75.944, 80.008],
+              [385, 75.414, 80.568],
+              [390, 75.474, 80.2],
+              [395, 76.138, 81.13],
+              [400, 76.082, 81.388],
+              [405, 76.03, 81.58],
+              [410, 75.618, 79.21],
+              [415, 76.17, 80.576],
+              [420, 75.668, 80.4],
+              [425, 76.116, 80.652],
+              [430, 76.008, 81.09],
+              [435, 76.186, 80.706],
+              [440, 76.522, 81.166],
+              [445, 76.17, 81.284],
+              [450, 76.494, 81.512],
+              [455, 76.366, 80.148],
+              [460, 76.31, 81.018],
+              [465, 76.808, 81.658],
+              [470, 76.656, 81.0],
+              [475, 76.538, 81.374],
+              [480, 76.552, 80.328],
+              [485, 77.316, 81.866],
+              [490, 77.076, 80.676],
+              [495, 76.188, 80.994],
+              [500, 76.692, 80.76]
+            ]
+          ]
+        },
+        "03-100": {
+          "final": [
+            [31.93, 37.0, 37.36, 36.66, 35.74, 38.95],
+            [31.12, 37.23, 40.25, 38.04, 36.66, 41.07],
+            [46.85, 52.27, 53.97, 53.03, 51.53, 39.79],
+            [46.55, 52.22, 53.43, 52.55, 51.19, 40.27]
+          ],
+          "curves": [
+            [
+              [1, 1.418, 1.436],
+              [5, 6.67, 7.478],
+              [10, 10.482, 11.786],
+              [15, 13.354, 15.052],
+              [20, 16.418, 19.51],
+              [25, 19.212, 21.9],
+              [30, 20.886, 23.116],
+              [35, 22.356, 25.41],
+              [40, 23.562, 25.624],
+              [45, 25.176, 27.396],
+              [50, 25.896, 27.944],
+              [55, 26.942, 28.834],
+              [60, 27.186, 29.358],
+              [65, 27.684, 29.122],
+              [70, 28.188, 30.654],
+              [75, 28.924, 31.028],
+              [80, 29.088, 31.406],
+              [85, 29.308, 31.858],
+              [90, 30.042, 32.124],
+              [95, 30.546, 31.978],
+              [100, 30.552, 32.29],
+              [105, 30.998, 32.722],
+              [110, 31.448, 33.948],
+              [115, 31.372, 33.864],
+              [120, 31.998, 34.792],
+              [125, 31.868, 34.438],
+              [130, 32.186, 34.698],
+              [135, 32.202, 34.304],
+              [140, 32.512, 35.152],
+              [145, 32.472, 34.428],
+              [150, 32.204, 33.45],
+              [155, 32.522, 34.45],
+              [160, 32.946, 34.568],
+              [165, 33.212, 35.572],
+              [170, 33.036, 34.228],
+              [175, 32.884, 34.064],
+              [180, 32.65, 33.918],
+              [185, 33.056, 34.118],
+              [190, 33.476, 36.24],
+              [195, 33.202, 34.914],
+              [200, 33.776, 36.184],
+              [205, 33.798, 35.836],
+              [210, 34.142, 36.224],
+              [215, 33.844, 36.146],
+              [220, 34.188, 36.444],
+              [225, 33.904, 35.358],
+              [230, 34.06, 36.472],
+              [235, 34.172, 36.768],
+              [240, 33.382, 35.748],
+              [245, 34.028, 36.174],
+              [250, 34.326, 36.796],
+              [255, 34.096, 35.766],
+              [260, 34.238, 36.578],
+              [265, 34.5, 37.378],
+              [270, 34.574, 37.5],
+              [275, 34.672, 37.412],
+              [280, 34.294, 36.882],
+              [285, 34.576, 37.258],
+              [290, 34.156, 36.432],
+              [295, 34.304, 36.438],
+              [300, 34.744, 37.372],
+              [305, 34.802, 38.148],
+              [310, 34.482, 37.392],
+              [315, 34.88, 37.732],
+              [320, 34.56, 36.796],
+              [325, 34.892, 36.988],
+              [330, 34.83, 37.644],
+              [335, 34.99, 37.848],
+              [340, 35.008, 37.628],
+              [345, 34.79, 37.38],
+              [350, 34.782, 37.14],
+              [355, 35.148, 37.648],
+              [360, 35.182, 37.936],
+              [365, 35.242, 38.248],
+              [370, 35.024, 37.69],
+              [375, 35.102, 38.166],
+              [380, 35.244, 38.106],
+              [385, 35.14, 37.828],
+              [390, 35.054, 37.372],
+              [395, 35.112, 38.486],
+              [400, 35.508, 38.846],
+              [405, 35.108, 38.144],
+              [410, 35.382, 38.126],
+              [415, 35.408, 38.328],
+              [420, 35.348, 38.374],
+              [425, 35.328, 38.51],
+              [430, 35.428, 38.654],
+              [435, 35.214, 38.528],
+              [440, 35.604, 38.974],
+              [445, 35.302, 38.572],
+              [450, 35.748, 38.804],
+              [455, 35.62, 38.82],
+              [460, 35.57, 38.976],
+              [465, 35.438, 37.854],
+              [470, 35.642, 38.694],
+              [475, 35.632, 38.754],
+              [480, 35.154, 38.308],
+              [485, 35.62, 38.686],
+              [490, 35.444, 38.918],
+              [495, 35.5, 39.058],
+              [500, 35.738, 38.95]
+            ],
+            [
+              [1, 2.008, 2.002],
+              [5, 8.402, 9.684],
+              [10, 16.05, 16.982],
+              [15, 20.748, 21.356],
+              [20, 24.158, 26.058],
+              [25, 26.292, 28.248],
+              [30, 27.706, 29.072],
+              [35, 28.122, 31.064],
+              [40, 29.234, 30.936],
+              [45, 30.524, 32.756],
+              [50, 31.126, 33.046],
+              [55, 31.472, 33.47],
+              [60, 32.076, 34.584],
+              [65, 31.984, 34.216],
+              [70, 32.74, 35.606],
+              [75, 32.894, 35.614],
+              [80, 33.092, 36.228],
+              [85, 33.172, 36.322],
+              [90, 33.658, 36.132],
+              [95, 34.03, 36.192],
+              [100, 33.906, 36.228],
+              [105, 34.188, 36.962],
+              [110, 34.486, 38.06],
+              [115, 34.416, 37.622],
+              [120, 34.548, 38.454],
+              [125, 34.706, 38.25],
+              [130, 35.064, 38.572],
+              [135, 34.886, 38.342],
+              [140, 35.26, 38.854],
+              [145, 35.224, 38.59],
+              [150, 34.892, 38.178],
+              [155, 35.536, 38.67],
+              [160, 35.184, 38.58],
+              [165, 35.336, 38.906],
+              [170, 35.238, 38.204],
+              [175, 35.024, 37.494],
+              [180, 35.42, 38.46],
+              [185, 35.436, 38.394],
+              [190, 35.594, 39.468],
+              [195, 35.442, 39.08],
+              [200, 35.662, 39.714],
+              [205, 35.838, 39.48],
+              [210, 35.82, 39.786],
+              [215, 35.836, 39.91],
+              [220, 36.232, 39.878],
+              [225, 35.846, 39.478],
+              [230, 36.124, 39.854],
+              [235, 35.906, 40.086],
+              [240, 35.364, 39.52],
+              [245, 36.016, 39.958],
+              [250, 36.13, 40.024],
+              [255, 36.354, 39.816],
+              [260, 36.252, 40.034],
+              [265, 36.372, 40.494],
+              [270, 36.106, 40.342],
+              [275, 36.164, 40.434],
+              [280, 35.99, 40.058],
+              [285, 36.27, 40.304],
+              [290, 36.076, 40.1],
+              [295, 36.008, 40.21],
+              [300, 36.154, 40.388],
+              [305, 36.242, 40.632],
+              [310, 36.034, 40.498],
+              [315, 36.196, 40.586],
+              [320, 36.23, 40.648],
+              [325, 36.326, 40.412],
+              [330, 36.4, 40.704],
+              [335, 36.324, 40.782],
+              [340, 36.322, 40.808],
+              [345, 36.112, 40.264],
+              [350, 36.246, 40.258],
+              [355, 36.352, 40.576],
+              [360, 36.592, 40.836],
+              [365, 36.356, 40.772],
+              [370, 36.326, 40.598],
+              [375, 36.63, 40.93],
+              [380, 36.508, 40.94],
+              [385, 36.298, 41.058],
+              [390, 36.532, 41.064],
+              [395, 36.354, 40.95],
+              [400, 36.394, 41.034],
+              [405, 36.38, 40.984],
+              [410, 36.458, 40.762],
+              [415, 36.462, 40.91],
+              [420, 36.538, 40.762],
+              [425, 36.504, 40.794],
+              [430, 36.602, 41.074],
+              [435, 36.36, 40.804],
+              [440, 36.708, 40.968],
+              [445, 36.554, 40.918],
+              [450, 36.572, 40.858],
+              [455, 36.62, 40.928],
+              [460, 36.828, 41.084],
+              [465, 36.482, 41.19],
+              [470, 36.656, 41.19],
+              [475, 36.652, 41.12],
+              [480, 36.7, 41.178],
+              [485, 36.688, 41.096],
+              [490, 36.618, 41.058],
+              [495, 36.588, 41.136],
+              [500, 36.66, 41.068]
+            ],
+            [
+              [1, 4.072, 1.858],
+              [5, 13.978, 7.21],
+              [10, 18.004, 9.524],
+              [15, 21.024, 12.002],
+              [20, 24.194, 14.676],
+              [25, 25.996, 16.802],
+              [30, 27.442, 17.86],
+              [35, 28.952, 19.594],
+              [40, 30.18, 19.642],
+              [45, 32.982, 22.234],
+              [50, 33.818, 22.564],
+              [55, 34.314, 23.022],
+              [60, 35.554, 24.706],
+              [65, 36.006, 24.43],
+              [70, 37.158, 25.71],
+              [75, 37.768, 26.094],
+              [80, 38.22, 26.694],
+              [85, 38.896, 27.132],
+              [90, 39.93, 27.796],
+              [95, 40.316, 28.306],
+              [100, 40.608, 28.31],
+              [105, 41.426, 29.146],
+              [110, 42.038, 30.248],
+              [115, 42.062, 30.11],
+              [120, 42.78, 30.952],
+              [125, 43.042, 30.916],
+              [130, 43.458, 31.526],
+              [135, 43.698, 31.648],
+              [140, 44.196, 31.982],
+              [145, 44.282, 32.044],
+              [150, 44.308, 31.298],
+              [155, 45.142, 32.73],
+              [160, 45.012, 32.492],
+              [165, 45.448, 33.368],
+              [170, 45.456, 32.418],
+              [175, 45.422, 32.048],
+              [180, 45.92, 32.654],
+              [185, 46.07, 32.77],
+              [190, 46.692, 34.384],
+              [195, 46.626, 33.656],
+              [200, 46.772, 34.558],
+              [205, 47.144, 34.682],
+              [210, 47.492, 34.73],
+              [215, 47.578, 35.266],
+              [220, 47.536, 35.288],
+              [225, 47.7, 35.342],
+              [230, 48.104, 35.55],
+              [235, 48.544, 35.892],
+              [240, 47.49, 34.864],
+              [245, 48.194, 35.878],
+              [250, 48.452, 36.028],
+              [255, 48.64, 35.34],
+              [260, 48.434, 35.842],
+              [265, 48.628, 36.6],
+              [270, 49.206, 36.98],
+              [275, 49.138, 36.998],
+              [280, 49.362, 36.424],
+              [285, 49.432, 36.448],
+              [290, 49.236, 36.344],
+              [295, 49.07, 36.87],
+              [300, 49.302, 37.036],
+              [305, 49.242, 37.552],
+              [310, 49.532, 37.272],
+              [315, 49.582, 37.348],
+              [320, 49.214, 36.81],
+              [325, 49.664, 36.94],
+              [330, 49.518, 37.436],
+              [335, 49.862, 37.9],
+              [340, 49.876, 37.8],
+              [345, 49.738, 37.348],
+              [350, 49.856, 36.662],
+              [355, 50.208, 37.54],
+              [360, 50.19, 37.69],
+              [365, 50.514, 38.552],
+              [370, 50.348, 37.65],
+              [375, 50.462, 38.408],
+              [380, 50.434, 38.022],
+              [385, 50.17, 38.35],
+              [390, 50.494, 38.286],
+              [395, 50.662, 38.596],
+              [400, 50.908, 39.384],
+              [405, 50.26, 38.828],
+              [410, 50.764, 37.858],
+              [415, 50.926, 38.47],
+              [420, 50.8, 38.242],
+              [425, 50.826, 38.174],
+              [430, 51.188, 39.1],
+              [435, 51.196, 38.992],
+              [440, 51.322, 39.578],
+              [445, 51.094, 39.216],
+              [450, 51.154, 39.428],
+              [455, 51.306, 39.508],
+              [460, 51.388, 40.062],
+              [465, 51.286, 39.626],
+              [470, 51.148, 38.422],
+              [475, 51.26, 38.978],
+              [480, 51.03, 38.54],
+              [485, 51.13, 39.106],
+              [490, 51.406, 39.16],
+              [495, 50.902, 38.448],
+              [500, 51.53, 39.788]
+            ],
+            [
+              [1, 4.708, 1.72],
+              [5, 15.856, 7.332],
+              [10, 23.21, 13.312],
+              [15, 27.33, 16.224],
+              [20, 31.126, 19.582],
+              [25, 33.278, 22.008],
+              [30, 35.388, 23.14],
+              [35, 37.12, 24.976],
+              [40, 38.486, 25.412],
+              [45, 40.27, 27.858],
+              [50, 41.25, 28.474],
+              [55, 41.848, 28.712],
+              [60, 43.202, 30.558],
+              [65, 43.84, 30.562],
+              [70, 44.392, 31.43],
+              [75, 45.008, 32.216],
+              [80, 45.822, 32.894],
+              [85, 45.652, 33.054],
+              [90, 46.568, 33.214],
+              [95, 47.374, 34.062],
+              [100, 46.904, 34.0],
+              [105, 47.59, 34.56],
+              [110, 47.88, 35.848],
+              [115, 48.238, 35.54],
+              [120, 48.378, 36.396],
+              [125, 48.404, 35.89],
+              [130, 49.048, 36.738],
+              [135, 48.768, 36.52],
+              [140, 49.28, 37.364],
+              [145, 49.304, 36.946],
+              [150, 49.522, 36.934],
+              [155, 49.738, 37.386],
+              [160, 49.874, 37.152],
+              [165, 49.894, 37.914],
+              [170, 49.692, 37.356],
+              [175, 49.774, 37.562],
+              [180, 49.486, 37.108],
+              [185, 49.84, 37.518],
+              [190, 50.236, 38.52],
+              [195, 50.166, 38.244],
+              [200, 50.462, 38.7],
+              [205, 50.586, 38.65],
+              [210, 50.336, 38.634],
+              [215, 50.574, 38.882],
+              [220, 50.592, 38.838],
+              [225, 50.614, 38.822],
+              [230, 50.68, 38.896],
+              [235, 50.836, 39.19],
+              [240, 50.148, 38.734],
+              [245, 50.76, 39.156],
+              [250, 50.89, 39.192],
+              [255, 50.826, 38.978],
+              [260, 50.738, 39.15],
+              [265, 50.798, 39.596],
+              [270, 50.794, 39.726],
+              [275, 51.07, 39.248],
+              [280, 51.038, 39.436],
+              [285, 51.012, 39.43],
+              [290, 50.902, 39.322],
+              [295, 50.738, 39.486],
+              [300, 50.96, 39.572],
+              [305, 50.92, 39.758],
+              [310, 51.17, 39.748],
+              [315, 50.868, 39.762],
+              [320, 51.096, 39.626],
+              [325, 50.968, 39.658],
+              [330, 51.04, 39.934],
+              [335, 50.992, 39.844],
+              [340, 51.008, 39.69],
+              [345, 50.88, 39.418],
+              [350, 50.848, 39.342],
+              [355, 50.956, 39.804],
+              [360, 51.004, 39.782],
+              [365, 50.824, 39.894],
+              [370, 50.914, 39.706],
+              [375, 51.078, 40.176],
+              [380, 51.14, 39.87],
+              [385, 50.77, 39.882],
+              [390, 51.036, 40.172],
+              [395, 51.108, 40.244],
+              [400, 51.012, 40.336],
+              [405, 50.968, 40.266],
+              [410, 51.076, 40.024],
+              [415, 51.17, 39.94],
+              [420, 51.272, 39.75],
+              [425, 51.174, 39.974],
+              [430, 51.43, 40.328],
+              [435, 50.946, 40.022],
+              [440, 51.206, 40.168],
+              [445, 50.974, 40.036],
+              [450, 51.372, 40.09],
+              [455, 51.244, 40.226],
+              [460, 51.45, 40.176],
+              [465, 51.234, 40.358],
+              [470, 51.144, 40.31],
+              [475, 51.106, 40.164],
+              [480, 51.122, 40.05],
+              [485, 51.108, 40.342],
+              [490, 51.072, 40.216],
+              [495, 50.996, 40.176],
+              [500, 51.188, 40.274]
+            ]
+          ]
+        },
+        "01-10": {
+          "final": [
+            [47.87, 54.87, 66.33, 62.8, 57.97, 73.02],
+            [54.74, 66.23, 75.92, 73.24, 67.53, 74.9],
+            [66.13, 69.1, 81.2, 76.93, 73.34, 75.64],
+            [72.46, 77.21, 84.06, 81.67, 78.85, 77.16]
+          ],
+          "curves": [
+            [
+              [1, 10.62, 10.574],
+              [5, 15.476, 19.52],
+              [10, 20.264, 29.966],
+              [15, 23.732, 36.62],
+              [20, 25.87, 38.314],
+              [25, 26.546, 41.142],
+              [30, 29.548, 46.216],
+              [35, 30.45, 49.392],
+              [40, 31.92, 51.264],
+              [45, 33.826, 54.746],
+              [50, 34.016, 53.522],
+              [55, 34.906, 54.794],
+              [60, 35.916, 56.108],
+              [65, 36.544, 57.998],
+              [70, 37.498, 55.182],
+              [75, 37.178, 57.774],
+              [80, 37.712, 58.022],
+              [85, 39.09, 61.486],
+              [90, 39.914, 62.268],
+              [95, 40.428, 61.506],
+              [100, 41.242, 61.11],
+              [105, 41.002, 62.04],
+              [110, 41.722, 65.238],
+              [115, 42.326, 63.842],
+              [120, 43.358, 64.166],
+              [125, 42.818, 66.004],
+              [130, 42.37, 64.106],
+              [135, 44.112, 65.238],
+              [140, 43.812, 63.886],
+              [145, 45.134, 67.092],
+              [150, 44.47, 63.726],
+              [155, 44.18, 65.216],
+              [160, 46.674, 67.31],
+              [165, 45.274, 67.004],
+              [170, 46.114, 64.986],
+              [175, 44.362, 62.126],
+              [180, 46.456, 65.326],
+              [185, 46.346, 64.738],
+              [190, 45.538, 66.588],
+              [195, 46.858, 64.728],
+              [200, 48.492, 69.564],
+              [205, 47.358, 67.572],
+              [210, 47.32, 65.94],
+              [215, 48.294, 67.466],
+              [220, 47.592, 66.938],
+              [225, 49.198, 68.37],
+              [230, 49.022, 67.122],
+              [235, 48.414, 67.598],
+              [240, 49.606, 68.65],
+              [245, 49.338, 66.246],
+              [250, 50.256, 69.416],
+              [255, 49.722, 69.862],
+              [260, 50.47, 70.318],
+              [265, 49.79, 70.944],
+              [270, 51.028, 69.278],
+              [275, 51.086, 69.842],
+              [280, 51.152, 68.31],
+              [285, 49.848, 68.012],
+              [290, 51.222, 70.862],
+              [295, 50.408, 66.042],
+              [300, 51.962, 69.986],
+              [305, 52.192, 72.136],
+              [310, 51.352, 69.45],
+              [315, 52.554, 70.63],
+              [320, 52.314, 71.718],
+              [325, 51.882, 66.324],
+              [330, 53.436, 73.308],
+              [335, 53.59, 72.66],
+              [340, 53.024, 71.184],
+              [345, 53.514, 72.466],
+              [350, 53.302, 71.0],
+              [355, 53.378, 70.308],
+              [360, 54.112, 71.024],
+              [365, 54.77, 73.422],
+              [370, 53.978, 72.324],
+              [375, 53.866, 71.492],
+              [380, 54.462, 72.43],
+              [385, 54.786, 70.834],
+              [390, 54.392, 71.462],
+              [395, 55.294, 74.016],
+              [400, 55.974, 74.738],
+              [405, 56.74, 73.416],
+              [410, 55.15, 71.846],
+              [415, 55.48, 72.008],
+              [420, 55.214, 69.486],
+              [425, 54.714, 70.422],
+              [430, 56.588, 72.378],
+              [435, 54.568, 70.516],
+              [440, 55.526, 71.332],
+              [445, 57.034, 72.742],
+              [450, 56.29, 70.806],
+              [455, 56.016, 71.822],
+              [460, 56.98, 72.914],
+              [465, 56.808, 72.358],
+              [470, 57.14, 72.948],
+              [475, 57.37, 72.94],
+              [480, 56.984, 71.468],
+              [485, 57.744, 73.22],
+              [490, 57.214, 72.794],
+              [495, 57.434, 73.724],
+              [500, 57.968, 73.024]
+            ],
+            [
+              [1, 12.456, 13.12],
+              [5, 17.52, 20.728],
+              [10, 23.444, 31.878],
+              [15, 27.804, 40.798],
+              [20, 31.18, 45.558],
+              [25, 33.404, 50.144],
+              [30, 35.65, 53.002],
+              [35, 37.308, 57.06],
+              [40, 38.802, 55.804],
+              [45, 40.438, 59.77],
+              [50, 41.506, 58.246],
+              [55, 43.264, 60.196],
+              [60, 44.684, 63.302],
+              [65, 43.874, 61.738],
+              [70, 45.508, 61.53],
+              [75, 45.508, 63.522],
+              [80, 46.142, 63.188],
+              [85, 47.044, 64.646],
+              [90, 48.058, 66.312],
+              [95, 48.716, 65.146],
+              [100, 49.932, 65.494],
+              [105, 50.462, 65.944],
+              [110, 51.072, 67.836],
+              [115, 52.33, 68.688],
+              [120, 52.294, 67.932],
+              [125, 53.35, 71.36],
+              [130, 52.074, 69.248],
+              [135, 53.104, 67.774],
+              [140, 54.478, 69.726],
+              [145, 54.702, 71.61],
+              [150, 53.89, 65.922],
+              [155, 55.32, 70.746],
+              [160, 56.488, 70.968],
+              [165, 55.766, 71.546],
+              [170, 56.226, 69.16],
+              [175, 55.178, 67.354],
+              [180, 56.396, 69.528],
+              [185, 56.276, 67.796],
+              [190, 56.266, 71.09],
+              [195, 57.15, 68.664],
+              [200, 58.344, 71.492],
+              [205, 57.836, 70.902],
+              [210, 57.124, 68.568],
+              [215, 59.068, 71.728],
+              [220, 58.492, 71.28],
+              [225, 58.992, 70.77],
+              [230, 59.198, 70.322],
+              [235, 58.982, 71.22],
+              [240, 59.65, 71.598],
+              [245, 59.446, 69.232],
+              [250, 60.852, 73.83],
+              [255, 59.838, 73.298],
+              [260, 60.782, 73.446],
+              [265, 60.372, 73.244],
+              [270, 61.116, 72.33],
+              [275, 61.282, 73.666],
+              [280, 61.034, 72.778],
+              [285, 61.132, 72.532],
+              [290, 61.81, 73.08],
+              [295, 61.628, 70.286],
+              [300, 61.662, 72.964],
+              [305, 61.88, 74.468],
+              [310, 62.514, 73.112],
+              [315, 62.308, 72.48],
+              [320, 62.95, 75.306],
+              [325, 61.898, 69.15],
+              [330, 62.612, 74.296],
+              [335, 62.44, 74.518],
+              [340, 62.902, 73.896],
+              [345, 63.84, 74.294],
+              [350, 62.788, 72.966],
+              [355, 63.59, 72.95],
+              [360, 63.998, 73.546],
+              [365, 65.062, 75.576],
+              [370, 63.754, 73.678],
+              [375, 64.37, 74.626],
+              [380, 64.908, 75.108],
+              [385, 64.518, 73.84],
+              [390, 64.096, 74.378],
+              [395, 64.802, 74.214],
+              [400, 65.598, 75.96],
+              [405, 65.502, 74.7],
+              [410, 64.636, 74.378],
+              [415, 64.91, 74.134],
+              [420, 64.628, 71.596],
+              [425, 64.384, 74.134],
+              [430, 65.92, 74.852],
+              [435, 64.642, 73.968],
+              [440, 65.032, 74.116],
+              [445, 66.348, 74.468],
+              [450, 66.256, 73.354],
+              [455, 66.16, 75.408],
+              [460, 66.456, 75.02],
+              [465, 66.162, 75.08],
+              [470, 66.96, 74.914],
+              [475, 66.874, 74.742],
+              [480, 65.936, 73.862],
+              [485, 66.196, 75.258],
+              [490, 66.166, 75.776],
+              [495, 66.06, 75.214],
+              [500, 67.534, 74.902]
+            ],
+            [
+              [1, 27.748, 14.028],
+              [5, 38.364, 22.536],
+              [10, 44.142, 30.562],
+              [15, 46.472, 35.878],
+              [20, 50.638, 40.4],
+              [25, 52.34, 46.876],
+              [30, 53.11, 46.816],
+              [35, 54.452, 49.21],
+              [40, 55.13, 50.906],
+              [45, 56.472, 53.174],
+              [50, 56.978, 54.162],
+              [55, 57.834, 53.694],
+              [60, 57.282, 54.412],
+              [65, 57.96, 57.162],
+              [70, 58.898, 55.638],
+              [75, 58.266, 58.282],
+              [80, 60.516, 59.704],
+              [85, 59.974, 60.424],
+              [90, 60.322, 60.702],
+              [95, 61.942, 62.926],
+              [100, 62.22, 61.646],
+              [105, 62.048, 62.806],
+              [110, 62.53, 65.584],
+              [115, 63.182, 63.95],
+              [120, 62.574, 63.436],
+              [125, 64.316, 68.176],
+              [130, 63.464, 65.726],
+              [135, 64.324, 66.382],
+              [140, 63.75, 64.566],
+              [145, 64.404, 67.406],
+              [150, 65.458, 67.328],
+              [155, 65.378, 67.64],
+              [160, 65.992, 68.478],
+              [165, 65.69, 66.938],
+              [170, 65.708, 67.416],
+              [175, 63.576, 60.692],
+              [180, 65.894, 67.16],
+              [185, 66.12, 67.164],
+              [190, 65.732, 69.322],
+              [195, 65.464, 66.646],
+              [200, 65.656, 69.668],
+              [205, 67.172, 70.396],
+              [210, 67.06, 68.656],
+              [215, 67.386, 69.82],
+              [220, 66.764, 67.944],
+              [225, 67.442, 67.99],
+              [230, 66.894, 68.71],
+              [235, 67.602, 70.158],
+              [240, 67.422, 69.57],
+              [245, 67.644, 69.4],
+              [250, 68.37, 72.41],
+              [255, 67.702, 72.844],
+              [260, 68.808, 71.484],
+              [265, 67.95, 71.642],
+              [270, 68.378, 70.622],
+              [275, 68.38, 71.574],
+              [280, 68.382, 69.4],
+              [285, 68.856, 70.09],
+              [290, 69.306, 72.808],
+              [295, 67.678, 66.742],
+              [300, 68.442, 69.604],
+              [305, 68.948, 72.794],
+              [310, 68.712, 70.806],
+              [315, 69.796, 71.462],
+              [320, 70.218, 73.38],
+              [325, 70.116, 70.878],
+              [330, 70.764, 75.412],
+              [335, 69.862, 71.592],
+              [340, 70.388, 72.66],
+              [345, 70.358, 72.6],
+              [350, 69.69, 71.244],
+              [355, 70.61, 73.19],
+              [360, 70.83, 73.424],
+              [365, 71.36, 73.77],
+              [370, 70.57, 72.918],
+              [375, 70.846, 73.974],
+              [380, 71.102, 74.366],
+              [385, 70.926, 74.01],
+              [390, 71.8, 75.238],
+              [395, 71.93, 75.352],
+              [400, 71.986, 76.004],
+              [405, 70.232, 72.452],
+              [410, 71.454, 72.88],
+              [415, 71.772, 73.864],
+              [420, 71.19, 70.794],
+              [425, 71.388, 73.802],
+              [430, 72.14, 74.502],
+              [435, 71.598, 74.192],
+              [440, 70.91, 73.594],
+              [445, 72.55, 75.502],
+              [450, 71.626, 74.09],
+              [455, 72.546, 76.476],
+              [460, 72.008, 74.702],
+              [465, 71.67, 74.198],
+              [470, 73.066, 76.052],
+              [475, 73.022, 74.62],
+              [480, 71.376, 71.086],
+              [485, 72.864, 76.146],
+              [490, 72.444, 76.474],
+              [495, 71.486, 74.588],
+              [500, 73.338, 75.644]
+            ],
+            [
+              [1, 27.88, 13.078],
+              [5, 38.964, 22.24],
+              [10, 47.334, 36.516],
+              [15, 51.136, 42.058],
+              [20, 55.304, 47.778],
+              [25, 56.304, 52.628],
+              [30, 58.398, 55.008],
+              [35, 59.07, 54.454],
+              [40, 59.672, 55.372],
+              [45, 61.37, 59.55],
+              [50, 63.446, 61.464],
+              [55, 64.494, 61.626],
+              [60, 64.514, 62.968],
+              [65, 64.462, 63.084],
+              [70, 65.358, 63.45],
+              [75, 65.61, 65.06],
+              [80, 66.688, 64.746],
+              [85, 66.588, 66.948],
+              [90, 67.618, 67.184],
+              [95, 67.914, 67.626],
+              [100, 68.186, 66.918],
+              [105, 68.848, 68.538],
+              [110, 69.434, 69.492],
+              [115, 69.838, 68.226],
+              [120, 69.732, 68.828],
+              [125, 70.822, 72.312],
+              [130, 70.4, 70.726],
+              [135, 70.552, 70.24],
+              [140, 71.802, 70.904],
+              [145, 71.188, 72.27],
+              [150, 71.054, 68.816],
+              [155, 71.968, 71.986],
+              [160, 72.536, 71.956],
+              [165, 72.684, 71.372],
+              [170, 72.386, 70.792],
+              [175, 71.76, 68.802],
+              [180, 72.21, 70.852],
+              [185, 72.594, 69.878],
+              [190, 72.472, 73.51],
+              [195, 72.124, 70.718],
+              [200, 73.312, 72.492],
+              [205, 73.894, 74.098],
+              [210, 73.004, 71.248],
+              [215, 74.178, 73.536],
+              [220, 73.916, 72.73],
+              [225, 74.336, 72.062],
+              [230, 73.562, 73.004],
+              [235, 74.398, 73.398],
+              [240, 73.952, 72.75],
+              [245, 74.146, 73.164],
+              [250, 74.914, 75.45],
+              [255, 74.268, 74.918],
+              [260, 75.308, 73.848],
+              [265, 74.474, 74.244],
+              [270, 74.566, 73.862],
+              [275, 74.662, 74.784],
+              [280, 75.22, 74.39],
+              [285, 75.296, 73.908],
+              [290, 75.176, 75.268],
+              [295, 75.064, 72.112],
+              [300, 75.678, 74.114],
+              [305, 75.394, 75.952],
+              [310, 75.946, 74.582],
+              [315, 76.502, 74.476],
+              [320, 76.172, 75.202],
+              [325, 76.058, 73.606],
+              [330, 76.094, 75.268],
+              [335, 76.008, 74.824],
+              [340, 76.004, 75.43],
+              [345, 76.652, 75.634],
+              [350, 76.152, 74.028],
+              [355, 76.84, 75.824],
+              [360, 77.066, 75.422],
+              [365, 77.38, 76.068],
+              [370, 76.612, 74.356],
+              [375, 76.808, 75.794],
+              [380, 77.162, 76.3],
+              [385, 77.428, 75.766],
+              [390, 77.24, 75.98],
+              [395, 77.584, 75.9],
+              [400, 77.66, 76.65],
+              [405, 77.172, 76.374],
+              [410, 77.36, 75.74],
+              [415, 77.488, 75.816],
+              [420, 77.162, 74.016],
+              [425, 77.262, 75.844],
+              [430, 77.57, 76.042],
+              [435, 77.236, 76.318],
+              [440, 77.764, 76.422],
+              [445, 78.124, 76.668],
+              [450, 77.74, 75.828],
+              [455, 78.09, 77.028],
+              [460, 77.868, 76.924],
+              [465, 77.352, 75.886],
+              [470, 78.376, 76.75],
+              [475, 78.018, 75.624],
+              [480, 77.858, 75.29],
+              [485, 78.346, 77.422],
+              [490, 78.03, 75.984],
+              [495, 77.808, 76.664],
+              [500, 78.848, 77.156]
+            ]
+          ]
+        },
+        "01-100": {
+          "final": [
+            [25.94, 31.14, 34.78, 32.31, 31.04, 37.66],
+            [25.69, 29.86, 34.69, 32.8, 30.76, 38.11],
+            [46.46, 52.21, 55.34, 53.44, 51.86, 35.72],
+            [46.74, 52.62, 55.1, 52.52, 51.75, 36.45]
+          ],
+          "curves": [
+            [
+              [1, 1.38, 1.398],
+              [5, 4.932, 5.85],
+              [10, 7.424, 9.124],
+              [15, 10.042, 12.41],
+              [20, 12.668, 16.336],
+              [25, 14.204, 18.282],
+              [30, 16.32, 19.678],
+              [35, 17.418, 22.548],
+              [40, 18.352, 22.204],
+              [45, 19.304, 24.278],
+              [50, 20.702, 25.608],
+              [55, 21.182, 25.128],
+              [60, 22.164, 27.824],
+              [65, 21.928, 26.492],
+              [70, 22.738, 27.514],
+              [75, 23.332, 28.13],
+              [80, 23.622, 28.628],
+              [85, 23.794, 29.114],
+              [90, 24.802, 29.65],
+              [95, 24.704, 28.784],
+              [100, 25.68, 30.412],
+              [105, 25.462, 30.686],
+              [110, 25.658, 31.346],
+              [115, 26.03, 31.47],
+              [120, 26.444, 32.588],
+              [125, 26.604, 32.704],
+              [130, 26.764, 32.696],
+              [135, 26.376, 31.992],
+              [140, 26.99, 32.37],
+              [145, 27.084, 32.334],
+              [150, 27.108, 31.422],
+              [155, 27.378, 32.178],
+              [160, 27.796, 32.718],
+              [165, 27.76, 33.672],
+              [170, 27.494, 32.146],
+              [175, 27.432, 31.31],
+              [180, 27.898, 31.922],
+              [185, 28.072, 32.732],
+              [190, 28.426, 34.332],
+              [195, 28.182, 33.382],
+              [200, 28.536, 34.298],
+              [205, 28.816, 33.944],
+              [210, 28.798, 34.124],
+              [215, 28.69, 34.566],
+              [220, 28.54, 33.978],
+              [225, 28.478, 33.49],
+              [230, 28.78, 33.74],
+              [235, 28.894, 35.014],
+              [240, 28.682, 33.568],
+              [245, 28.832, 34.43],
+              [250, 29.368, 34.722],
+              [255, 28.72, 34.252],
+              [260, 28.928, 34.602],
+              [265, 28.856, 34.776],
+              [270, 29.458, 35.73],
+              [275, 29.228, 35.086],
+              [280, 29.182, 34.764],
+              [285, 29.324, 34.766],
+              [290, 29.426, 34.73],
+              [295, 29.174, 34.628],
+              [300, 29.656, 35.01],
+              [305, 29.848, 35.86],
+              [310, 29.75, 35.332],
+              [315, 29.978, 35.802],
+              [320, 29.622, 34.778],
+              [325, 29.704, 35.236],
+              [330, 29.602, 35.874],
+              [335, 29.904, 35.416],
+              [340, 29.964, 35.842],
+              [345, 30.006, 35.674],
+              [350, 29.816, 34.482],
+              [355, 30.232, 35.594],
+              [360, 29.858, 35.894],
+              [365, 30.102, 36.678],
+              [370, 30.012, 34.914],
+              [375, 29.856, 35.804],
+              [380, 30.422, 36.564],
+              [385, 30.144, 36.334],
+              [390, 30.268, 36.072],
+              [395, 30.52, 36.566],
+              [400, 30.546, 37.178],
+              [405, 30.36, 36.394],
+              [410, 30.284, 36.27],
+              [415, 30.836, 36.884],
+              [420, 30.316, 36.4],
+              [425, 30.412, 36.4],
+              [430, 30.858, 37.194],
+              [435, 30.84, 37.09],
+              [440, 30.668, 36.918],
+              [445, 30.914, 37.036],
+              [450, 30.404, 35.442],
+              [455, 30.578, 36.832],
+              [460, 30.74, 37.072],
+              [465, 30.64, 36.91],
+              [470, 30.74, 37.18],
+              [475, 30.824, 36.838],
+              [480, 30.722, 36.762],
+              [485, 30.982, 37.168],
+              [490, 30.64, 37.34],
+              [495, 30.85, 36.96],
+              [500, 31.042, 37.662]
+            ],
+            [
+              [1, 1.824, 1.794],
+              [5, 5.342, 6.244],
+              [10, 10.046, 12.186],
+              [15, 15.274, 17.83],
+              [20, 17.628, 21.174],
+              [25, 19.948, 23.312],
+              [30, 21.592, 24.348],
+              [35, 22.7, 27.212],
+              [40, 23.224, 26.376],
+              [45, 23.656, 28.148],
+              [50, 24.594, 28.97],
+              [55, 24.866, 28.616],
+              [60, 25.766, 30.674],
+              [65, 25.394, 29.178],
+              [70, 25.698, 30.176],
+              [75, 26.252, 30.814],
+              [80, 26.578, 30.532],
+              [85, 26.676, 31.694],
+              [90, 27.376, 31.828],
+              [95, 27.04, 31.286],
+              [100, 27.72, 32.452],
+              [105, 27.53, 32.836],
+              [110, 27.65, 33.536],
+              [115, 27.914, 33.462],
+              [120, 28.052, 33.984],
+              [125, 28.036, 33.698],
+              [130, 28.324, 33.764],
+              [135, 28.344, 33.792],
+              [140, 28.5, 33.966],
+              [145, 28.52, 33.858],
+              [150, 28.364, 33.004],
+              [155, 28.536, 33.772],
+              [160, 28.982, 34.076],
+              [165, 29.238, 35.062],
+              [170, 28.548, 33.536],
+              [175, 28.554, 32.86],
+              [180, 28.726, 33.476],
+              [185, 29.004, 34.142],
+              [190, 29.228, 35.06],
+              [195, 28.732, 34.362],
+              [200, 29.032, 35.35],
+              [205, 29.422, 35.284],
+              [210, 29.474, 35.302],
+              [215, 29.338, 35.178],
+              [220, 29.288, 35.014],
+              [225, 29.152, 34.84],
+              [230, 29.33, 35.228],
+              [235, 29.342, 36.214],
+              [240, 29.384, 35.63],
+              [245, 29.562, 35.528],
+              [250, 29.616, 35.772],
+              [255, 29.45, 35.4],
+              [260, 29.438, 35.854],
+              [265, 29.47, 36.31],
+              [270, 29.862, 36.976],
+              [275, 29.7, 36.09],
+              [280, 29.756, 35.898],
+              [285, 29.736, 35.832],
+              [290, 29.646, 35.674],
+              [295, 29.736, 35.49],
+              [300, 29.884, 36.062],
+              [305, 30.056, 36.694],
+              [310, 30.098, 36.608],
+              [315, 30.076, 36.884],
+              [320, 30.016, 36.66],
+              [325, 29.844, 36.61],
+              [330, 30.204, 36.968],
+              [335, 30.078, 36.646],
+              [340, 29.862, 36.782],
+              [345, 29.702, 36.608],
+              [350, 30.042, 36.566],
+              [355, 30.376, 36.882],
+              [360, 30.072, 36.73],
+              [365, 30.062, 37.054],
+              [370, 30.206, 36.776],
+              [375, 30.212, 37.074],
+              [380, 30.544, 37.3],
+              [385, 30.122, 37.05],
+              [390, 30.212, 37.622],
+              [395, 30.366, 37.562],
+              [400, 30.502, 37.644],
+              [405, 29.988, 37.252],
+              [410, 30.298, 37.218],
+              [415, 30.516, 37.034],
+              [420, 30.292, 36.972],
+              [425, 30.352, 37.296],
+              [430, 30.488, 37.7],
+              [435, 30.428, 37.57],
+              [440, 30.55, 37.596],
+              [445, 30.646, 37.602],
+              [450, 30.654, 37.948],
+              [455, 30.548, 37.636],
+              [460, 30.378, 38.186],
+              [465, 30.526, 38.048],
+              [470, 30.564, 37.554],
+              [475, 30.48, 37.394],
+              [480, 30.43, 37.928],
+              [485, 30.598, 37.388],
+              [490, 30.682, 37.76],
+              [495, 30.472, 37.364],
+              [500, 30.76, 38.11]
+            ],
+            [
+              [1, 5.256, 1.25],
+              [5, 14.286, 5.01],
+              [10, 19.502, 7.348],
+              [15, 22.264, 9.61],
+              [20, 26.188, 12.468],
+              [25, 28.14, 13.772],
+              [30, 29.648, 15.074],
+              [35, 31.824, 17.02],
+              [40, 31.834, 16.298],
+              [45, 34.424, 18.686],
+              [50, 35.694, 19.74],
+              [55, 36.038, 20.082],
+              [60, 37.24, 21.224],
+              [65, 37.348, 20.862],
+              [70, 38.188, 21.478],
+              [75, 39.774, 22.946],
+              [80, 40.57, 23.336],
+              [85, 40.99, 23.956],
+              [90, 41.324, 24.456],
+              [95, 42.038, 24.556],
+              [100, 42.896, 25.294],
+              [105, 43.14, 26.162],
+              [110, 42.618, 26.464],
+              [115, 44.018, 26.614],
+              [120, 44.256, 26.906],
+              [125, 44.95, 28.176],
+              [130, 45.112, 27.982],
+              [135, 45.184, 27.864],
+              [140, 45.758, 28.262],
+              [145, 46.198, 28.654],
+              [150, 45.966, 27.93],
+              [155, 46.572, 28.532],
+              [160, 46.77, 29.262],
+              [165, 47.174, 30.028],
+              [170, 46.948, 29.12],
+              [175, 47.078, 28.922],
+              [180, 47.278, 29.0],
+              [185, 46.91, 29.082],
+              [190, 47.494, 30.084],
+              [195, 47.486, 29.95],
+              [200, 48.114, 30.368],
+              [205, 48.436, 30.8],
+              [210, 48.422, 31.256],
+              [215, 48.704, 31.49],
+              [220, 49.08, 31.516],
+              [225, 48.41, 30.21],
+              [230, 48.518, 30.884],
+              [235, 49.236, 31.874],
+              [240, 48.704, 30.396],
+              [245, 49.128, 31.57],
+              [250, 49.152, 31.402],
+              [255, 49.356, 31.258],
+              [260, 49.404, 32.066],
+              [265, 49.336, 31.824],
+              [270, 49.444, 32.0],
+              [275, 49.86, 32.276],
+              [280, 49.74, 32.294],
+              [285, 49.71, 31.608],
+              [290, 50.01, 32.544],
+              [295, 49.87, 32.184],
+              [300, 49.934, 32.934],
+              [305, 49.828, 33.256],
+              [310, 50.268, 32.918],
+              [315, 50.288, 33.218],
+              [320, 49.834, 32.238],
+              [325, 50.474, 33.11],
+              [330, 50.482, 33.184],
+              [335, 50.322, 32.854],
+              [340, 50.636, 32.794],
+              [345, 50.83, 33.468],
+              [350, 50.524, 32.818],
+              [355, 50.924, 33.704],
+              [360, 50.86, 33.988],
+              [365, 50.934, 34.234],
+              [370, 50.832, 33.082],
+              [375, 50.748, 33.844],
+              [380, 51.244, 34.164],
+              [385, 50.904, 33.958],
+              [390, 51.104, 33.516],
+              [395, 51.226, 34.406],
+              [400, 51.414, 35.05],
+              [405, 51.378, 34.764],
+              [410, 51.096, 34.41],
+              [415, 51.698, 34.48],
+              [420, 51.264, 34.264],
+              [425, 51.0, 33.758],
+              [430, 51.91, 35.414],
+              [435, 51.224, 34.664],
+              [440, 51.298, 34.882],
+              [445, 51.418, 34.83],
+              [450, 51.996, 35.628],
+              [455, 51.9, 35.258],
+              [460, 51.876, 35.664],
+              [465, 51.726, 35.446],
+              [470, 51.814, 35.162],
+              [475, 51.884, 35.154],
+              [480, 51.852, 34.732],
+              [485, 51.86, 34.916],
+              [490, 52.082, 35.536],
+              [495, 51.62, 34.236],
+              [500, 51.864, 35.718]
+            ],
+            [
+              [1, 5.796, 1.182],
+              [5, 15.99, 5.384],
+              [10, 24.044, 9.996],
+              [15, 28.556, 13.21],
+              [20, 32.978, 16.308],
+              [25, 35.668, 18.23],
+              [30, 37.16, 19.65],
+              [35, 39.286, 21.534],
+              [40, 40.13, 21.644],
+              [45, 41.674, 23.808],
+              [50, 42.59, 24.474],
+              [55, 43.748, 25.256],
+              [60, 44.624, 27.136],
+              [65, 44.594, 26.114],
+              [70, 45.366, 26.772],
+              [75, 46.566, 28.592],
+              [80, 46.638, 27.994],
+              [85, 47.684, 29.078],
+              [90, 47.354, 29.434],
+              [95, 48.212, 29.974],
+              [100, 48.298, 30.15],
+              [105, 48.876, 31.212],
+              [110, 48.53, 31.418],
+              [115, 49.424, 31.342],
+              [120, 49.658, 31.732],
+              [125, 49.794, 32.23],
+              [130, 49.87, 31.89],
+              [135, 50.084, 32.27],
+              [140, 50.4, 32.424],
+              [145, 50.606, 32.786],
+              [150, 50.172, 32.506],
+              [155, 50.512, 32.484],
+              [160, 50.59, 33.256],
+              [165, 50.884, 33.604],
+              [170, 50.896, 33.512],
+              [175, 50.554, 32.802],
+              [180, 50.75, 33.16],
+              [185, 50.914, 33.322],
+              [190, 50.906, 33.782],
+              [195, 50.814, 33.588],
+              [200, 51.16, 34.282],
+              [205, 51.77, 34.224],
+              [210, 51.21, 34.324],
+              [215, 51.526, 34.436],
+              [220, 51.386, 34.27],
+              [225, 51.006, 33.79],
+              [230, 51.256, 34.182],
+              [235, 51.488, 34.472],
+              [240, 51.206, 34.488],
+              [245, 51.52, 34.502],
+              [250, 51.17, 34.206],
+              [255, 51.504, 34.912],
+              [260, 51.536, 34.762],
+              [265, 51.146, 35.084],
+              [270, 51.726, 35.452],
+              [275, 51.728, 34.928],
+              [280, 51.848, 34.826],
+              [285, 51.752, 34.818],
+              [290, 51.482, 34.792],
+              [295, 51.578, 34.816],
+              [300, 51.462, 34.852],
+              [305, 51.598, 35.288],
+              [310, 51.836, 35.346],
+              [315, 51.752, 35.402],
+              [320, 51.766, 35.256],
+              [325, 52.036, 35.738],
+              [330, 51.642, 35.798],
+              [335, 51.384, 35.562],
+              [340, 51.518, 35.422],
+              [345, 51.756, 35.51],
+              [350, 51.67, 35.546],
+              [355, 52.216, 35.726],
+              [360, 51.744, 35.972],
+              [365, 52.06, 36.122],
+              [370, 51.864, 35.906],
+              [375, 51.962, 36.046],
+              [380, 52.07, 35.956],
+              [385, 51.93, 35.89],
+              [390, 51.96, 35.724],
+              [395, 51.838, 36.366],
+              [400, 51.88, 36.354],
+              [405, 51.8, 36.238],
+              [410, 51.802, 35.902],
+              [415, 52.056, 35.966],
+              [420, 51.892, 36.126],
+              [425, 51.792, 35.912],
+              [430, 52.382, 36.36],
+              [435, 52.008, 36.088],
+              [440, 52.138, 36.04],
+              [445, 52.102, 36.092],
+              [450, 51.96, 36.364],
+              [455, 52.25, 36.15],
+              [460, 51.96, 36.462],
+              [465, 52.084, 36.222],
+              [470, 51.854, 36.314],
+              [475, 52.244, 36.404],
+              [480, 51.86, 36.244],
+              [485, 51.996, 36.122],
+              [490, 52.198, 36.412],
+              [495, 52.15, 36.286],
+              [500, 51.748, 36.45]
+            ]
+          ]
+        }
+      };
+      const names = ["CAPO (w/o optimizer)", "CAPO", "CAO+CAPO (w/o optimizer)", "CAO+CAPO"];
+      const colors = ['#4e79a7', '#4e79a7', '#b56b35', '#b56b35'];
+      const dataset = document.querySelector('#dataset'), alpha = document.querySelector('#alpha');
+      const NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, text) {
+        const e = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs))
+          e.setAttribute(k, v);
+        if (text !== undefined)
+          e.textContent = text;
+        return e;
+      }
+      function chart(id, block, idx, ds) {
+        const svg = document.querySelector(id);
+        svg.replaceChildren();
+        const x0 = 44, y0 = 15, w = 379, h = 209, ymax = ds === '10' ? 100 : 60;
+        const X = r => x0 + w * (r - 1) / 499, Y = v => y0 + h * (1 - v / ymax);
+        const add = (tag, a, t) => svg.append(el(tag, a, t));
+        for (let v = 0; v <= ymax; v += ds === '10' ? 20 : 10) {
+          const y = Y(v);
+          add('line', {
+            x1: x0, x2: x0 + w, y1: y, y2: y, stroke: '#e6e0d7'
+          });
+          add('text', {
+            x: x0 - 9, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#625e58'
+          }, v);
+        }
+        for (const r of [1, 100, 200, 300, 400, 500]) {
+          let x = X(r);
+          add('text', {
+            x, y: y0 + h + 18, 'text-anchor': 'middle', 'font-size': 10, fill: '#625e58'
+          }, r);
+        }
+        add('line', {
+          x1: x0, x2: x0 + w, y1: y0 + h, y2: y0 + h, stroke: '#a49c91'
+        });
+        add('text', {
+          x: x0 + w / 2, y: 260, 'text-anchor': 'middle', 'font-size': 11, fill: '#625e58'
+        }, 'Communication round');
+        block.curves.forEach((series, i) => {
+          const line = el('polyline', {
+            points: series.map(r => `${X(r[0]).toFixed(2)},${Y(r[idx]).toFixed(2)}`).join(' '), fill: 'none', stroke: colors[i], 'stroke-width': 2.1, 'stroke-linejoin': 'round', 'stroke-dasharray': i % 2 === 0 ? '5 4' : 'none'
+          });
+          line.append(el('title', {}, names[i]));
+          svg.append(line);
+        });
+        svg.setAttribute('aria-label', `CIFAR-${ds}, ${alpha.options[alpha.selectedIndex].text}, ${idx === 2 ? 'server' : 'mean client'} accuracy over 500 rounds`);
+      }
+      function render() {
+        const ds = dataset.value, a = alpha.value, block = DATA[a + '-' + ds], rows = block.final;
+        const cap = rows[1], joint = rows[3];
+        const signed = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
+        document.querySelector('#integration-summary').innerHTML = `<strong>CIFAR-${ds} · α = ${a === '03' ? '0.3' : '0.1'}</strong><br>
+        CAO+CAPO: ${joint[5].toFixed(2)}% server (${signed(joint[5] - cap[5])} pp)
+        and ${joint[4].toFixed(2)}% mean client accuracy (${signed(joint[4] - cap[4])} pp),
+        compared with CAPO.`;
+        const ranks = Array.from({ length: 6 }, (_, j) => [...new Set(rows.map(r => r[j]))].sort((a, b) => b - a));
+        const h = ['1/64', '1/16', '1/4', '1', 'Mean client', 'Server'];
+        const headers = h.map(t => `<th scope="col">${t}</th>`).join('');
+        const body = rows.map((r, i) => {
+          const cells = r.map((v, j) => {
+            const value = v.toFixed(2);
+            const marked = v === ranks[j][0] ? '<strong>' + value + '</strong>' : v === ranks[j][1] ? '<u>' + value + '</u>' : value;
+            return `<td>${marked}</td>`;
+          }).join('');
+          return `<tr${i === 3 ? ' class="ours"' : ''}>
+        <th scope="row">${names[i]}</th>${cells}
+        </tr>`;
+        }).join('');
+        document.querySelector('#integration-table').innerHTML = `
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Final integration results">
+        <table>
+          <caption>CIFAR-${ds} · α = ${a === '03' ? '0.3' : '0.1'} · Round 500 (%)</caption>
+          <thead>
+          <tr><th scope="col">Method</th>${headers}</tr>
+          </thead>
+          <tbody>${body}</tbody>
+        </table>
+        </div>`;
+        chart('#server-chart', block, 2, ds);
+        chart('#client-chart', block, 1, ds);
+      }
+      dataset.addEventListener('change', render);
+      alpha.addEventListener('change', render);
+      render();
+    </script>
+  </body>
 </html>
