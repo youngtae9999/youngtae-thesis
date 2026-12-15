@@ -681,51 +681,20 @@
         text-underline-offset: 3px;
       }
 
-      /* Original thesis images and visible fallback areas. */
-      .thesis-figure {
-        margin: 24px 0;
+      .optional-figure {
+        margin: 18px 0;
       }
 
-      .thesis-figure img {
-        display: block;
+      .optional-figure img {
         width: 100%;
         height: auto;
+        display: block;
         border: 1px solid var(--line);
         background: white;
       }
 
-      .thesis-figure:not(.loaded) img,
-      .thesis-figure [hidden] {
-        display: none !important;
-      }
-
-      .figure-placeholder {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        min-height: clamp(170px, 30vw, 300px);
-        padding: 24px;
-        text-align: center;
-        border: 1px dashed var(--line);
-        background: var(--white);
-        color: var(--muted);
-        font-size: .87rem;
-      }
-
-      .figure-placeholder strong {
-        color: var(--ink);
-        font-size: 1rem;
-      }
-
-      .figure-placeholder code {
-        max-width: 100%;
-        overflow-wrap: anywhere;
-        padding: 5px 9px;
-        background: var(--paper-deep);
-        color: var(--accent);
-        font-size: .8rem;
+      .optional-figure[hidden] {
+        display: none;
       }
 
       footer {
@@ -905,7 +874,9 @@
           <span>Federated Learning</span>
           <span>Data Heterogeneity</span>
           <span>Model Heterogeneity</span>
-          <span>Personalization</span>
+          <span>One-vs-Rest</span>
+          <span>Weight Space Symmetry</span>
+          <span>Curvature</span>
           <span>Second-Order Optimization</span>
         </div>
         <div class="actions">
@@ -980,7 +951,7 @@
                 <dt>Degree</dt>
                 <dd>Master’s thesis</dd>
                 <dt>Research areas</dt>
-                <dd>Federated learning · Personalization · Model optimization</dd>
+                <dd>Personalized Federated learning · Heterogeneous Federated Learning · Model optimization</dd>
               </dl>
             </aside>
           </div>
@@ -1038,23 +1009,6 @@
             each communication round, the server assigns only the heads associated with a client’s
             local class set, together with the feature extractor.
           </p>
-          <!-- Original thesis figure: cao_overview.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/cao_overview.png"
-              alt="Overview of CAO."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Overview of CAO.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/cao_overview.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Overview of CAO.
-            </figcaption>
-          </figure>
           <figure class="diagram">
             <svg viewBox="0 0 720 235" role="img" aria-labelledby="cao-diagram-title">
               <title id="cao-diagram-title">CAO: shared feature extractor and independent heads sent to clients with different class sets and aggregated by class</title>
@@ -1133,6 +1087,10 @@
             n<sub>k</sub> is the local sample count. Independent heads also allow new classes to be
             added without restructuring existing heads.
           </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_overview.png" alt="Original thesis figure: Overview of CAO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAO.</figcaption>
+          </figure>
           <h3 class="subhead">Experimental setup</h3>
           <article class="card">
             <h3>Extreme label heterogeneity</h3>
@@ -1249,19 +1207,8 @@
             Bold: highest; underline: second highest. A dash means server accuracy is not reported
             for that method.
           </p>
-          <!-- Original thesis figure: cao_resnet56.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/cao_resnet56.png"
-              alt="CAO server and mean client accuracy across communication rounds."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>CAO server and mean client accuracy across communication rounds.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/cao_resnet56.png</code>
-            </div>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_resnet56.png" alt="CAO server and mean client accuracy across communication rounds." loading="lazy">
             <figcaption class="figure-caption">
               CAO server and mean client accuracy across communication rounds.
             </figcaption>
@@ -1323,22 +1270,9 @@
               </tbody>
             </table>
           </div>
-          <!-- Original thesis figure: cao_resnet56_expansion.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/cao_resnet56_expansion.png"
-              alt="Class expansion results for ResNet-56."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Class expansion results for ResNet-56.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/cao_resnet56_expansion.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Class expansion results for ResNet-56.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_resnet56_expansion.png" alt="Class expansion results for ResNet-56." loading="lazy">
+            <figcaption class="figure-caption">Class expansion results for ResNet-56.</figcaption>
           </figure>
           <details>
             <summary>Additional CAO experiments: pretraining and alternative backbones</summary>
@@ -1628,91 +1562,6 @@
                 </tbody>
               </table>
             </div>
-            <!-- Original thesis figure: cao_pretrained.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/cao_pretrained.png"
-                alt="Learning curves with pretrained ResNet-56."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Learning curves with pretrained ResNet-56.</strong>
-                <span>Place the original image at:</span>
-                <code>figure/cao_pretrained.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Learning curves with pretrained ResNet-56.
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: cao_resnet32.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/cao_resnet32.png"
-                alt="Learning curves using ResNet-32."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Learning curves using ResNet-32.</strong>
-                <span>Place the original image at:</span>
-                <code>figure/cao_resnet32.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Learning curves using ResNet-32.
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: cao_mobilenetv2.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/cao_mobilenetv2.png"
-                alt="Learning curves using MobileNetV2."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Learning curves using MobileNetV2.</strong>
-                <span>Place the original image at:</span>
-                <code>figure/cao_mobilenetv2.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Learning curves using MobileNetV2.
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: cao_resnet32_expansion.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/cao_resnet32_expansion.png"
-                alt="Class expansion using ResNet-32."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Class expansion using ResNet-32.</strong>
-                <span>Place the original image at:</span>
-                <code>figure/cao_resnet32_expansion.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Class expansion using ResNet-32.
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: cao_mobilenetv2_expansion.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/cao_mobilenetv2_expansion.png"
-                alt="Class expansion using MobileNetV2."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Class expansion using MobileNetV2.</strong>
-                <span>Place the original image at:</span>
-                <code>figure/cao_mobilenetv2_expansion.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Class expansion using MobileNetV2.
-              </figcaption>
-            </figure>
           </details>
         </div>
       </section>
@@ -1733,23 +1582,6 @@
             representation is used for parameter importance estimation and second-order local
             optimization.
           </p>
-          <!-- Original thesis figure: overview.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/overview.png"
-              alt="Overview of CAPO."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Overview of CAPO.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/overview.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Overview of CAPO.
-            </figcaption>
-          </figure>
           <div class="method-flow">
             <article class="flow-step">
               <span class="kicker">Step 01</span>
@@ -1806,22 +1638,13 @@
             the classifier. Channel permutation symmetries enable small surrogate matrices and
             compact factors, avoiding explicit construction of the full Hessian.
           </p>
-          <!-- Original thesis figure: symo_explain.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/symo_explain.png"
-              alt="Weight space symmetry and orbit averaging."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Weight space symmetry and orbit averaging.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/symo_explain.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Weight space symmetry and orbit averaging.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/overview.png" alt="Original thesis figure: Overview of CAPO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAPO.</figcaption>
+          </figure>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/symo_explain.png" alt="Weight space symmetry and orbit averaging." loading="lazy">
+            <figcaption class="figure-caption">Weight space symmetry and orbit averaging.</figcaption>
           </figure>
           <h3 class="subhead">Experimental setup</h3>
           <article class="card">
@@ -2334,74 +2157,14 @@
                 </tbody>
               </table>
             </div>
-            <!-- Original thesis figure: fig2_appendix.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/fig2_appendix.png"
-                alt="CAPO server and mean client learning curves (α = 0.1)."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>CAPO server and mean client learning curves (α = 0.1).</strong>
-                <span>Place the original image at:</span>
-                <code>figure/fig2_appendix.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                CAPO server and mean client learning curves (α = 0.1).
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: fig3_appendix.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/fig3_appendix.png"
-                alt="CAPO capacity-wise learning curves (α = 0.1)."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>CAPO capacity-wise learning curves (α = 0.1).</strong>
-                <span>Place the original image at:</span>
-                <code>figure/fig3_appendix.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                CAPO capacity-wise learning curves (α = 0.1).
-              </figcaption>
-            </figure>
           </details>
-          <!-- Original thesis figure: fig2.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig2.png"
-              alt="CAPO server and mean client learning curves."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>CAPO server and mean client learning curves.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig2.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              CAPO server and mean client learning curves.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig2.png" alt="CAPO server and mean client learning curves." loading="lazy">
+            <figcaption class="figure-caption">CAPO server and mean client learning curves.</figcaption>
           </figure>
-          <!-- Original thesis figure: fig3.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig3.png"
-              alt="CAPO capacity-wise learning curves."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>CAPO capacity-wise learning curves.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig3.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              CAPO capacity-wise learning curves.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig3.png" alt="CAPO capacity-wise learning curves." loading="lazy">
+            <figcaption class="figure-caption">CAPO capacity-wise learning curves.</figcaption>
           </figure>
           <h3 class="subhead">Curvature and communication analysis</h3>
           <p>
@@ -2492,56 +2255,17 @@
             representation required for optimization. They are not end-to-end network traffic
             measurements.
           </p>
-          <!-- Original thesis figure: fig4.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig4.png"
-              alt="Synthetic versus real calibration data."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Synthetic versus real calibration data.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig4.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Synthetic versus real calibration data.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig4.png" alt="Synthetic versus real calibration data." loading="lazy">
+            <figcaption class="figure-caption">Synthetic versus real calibration data.</figcaption>
           </figure>
-          <!-- Original thesis figure: fig5.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig5.png"
-              alt="Comparison of curvature estimation methods."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Comparison of curvature estimation methods.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig5.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Comparison of curvature estimation methods.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/fig5.png" alt="Comparison of curvature estimation methods." loading="lazy">
+            <figcaption class="figure-caption">Comparison of curvature estimation methods.</figcaption>
           </figure>
-          <!-- Original thesis figure: hessian_approximation_structures.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/hessian_approximation_structures.png"
-              alt="Curvature approximation structures for ResNet-18."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Curvature approximation structures for ResNet-18.</strong>
-              <span>Place the original image at:</span>
-              <code>figure/hessian_approximation_structures.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Curvature approximation structures for ResNet-18.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/hessian_approximation_structures.png" alt="Curvature approximation structures for ResNet-18." loading="lazy">
+            <figcaption class="figure-caption">Curvature approximation structures for ResNet-18.</figcaption>
           </figure>
         </div>
       </section>
@@ -2897,78 +2621,6 @@
               </table>
             </div>
           </details>
-          <h3 class="subhead">Original thesis figures</h3>
-          <!-- Original thesis figure: fig2_uni_03.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig2_uni_03.png"
-              alt="Integrated framework: server and mean client learning curves (α = 0.3)."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Integrated framework: server and mean client learning curves (α = 0.3).</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig2_uni_03.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Integrated framework: server and mean client learning curves (α = 0.3).
-            </figcaption>
-          </figure>
-          <!-- Original thesis figure: fig3_uni_03.png -->
-          <figure class="thesis-figure">
-            <img
-              src="figure/fig3_uni_03.png"
-              alt="Integrated framework: capacity-wise learning curves (α = 0.3)."
-              loading="eager"
-              decoding="async"
-            >
-            <div class="figure-placeholder">
-              <strong>Integrated framework: capacity-wise learning curves (α = 0.3).</strong>
-              <span>Place the original image at:</span>
-              <code>figure/fig3_uni_03.png</code>
-            </div>
-            <figcaption class="figure-caption">
-              Integrated framework: capacity-wise learning curves (α = 0.3).
-            </figcaption>
-          </figure>
-          <details>
-            <summary>Original figures for α = 0.1</summary>
-            <!-- Original thesis figure: fig2_uni_01.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/fig2_uni_01.png"
-                alt="Integrated framework: server and mean client learning curves (α = 0.1)."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Integrated framework: server and mean client learning curves (α = 0.1).</strong>
-                <span>Place the original image at:</span>
-                <code>figure/fig2_uni_01.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Integrated framework: server and mean client learning curves (α = 0.1).
-              </figcaption>
-            </figure>
-            <!-- Original thesis figure: fig3_uni_01.png -->
-            <figure class="thesis-figure">
-              <img
-                src="figure/fig3_uni_01.png"
-                alt="Integrated framework: capacity-wise learning curves (α = 0.1)."
-                loading="eager"
-                decoding="async"
-              >
-              <div class="figure-placeholder">
-                <strong>Integrated framework: capacity-wise learning curves (α = 0.1).</strong>
-                <span>Place the original image at:</span>
-                <code>figure/fig3_uni_01.png</code>
-              </div>
-              <figcaption class="figure-caption">
-                Integrated framework: capacity-wise learning curves (α = 0.1).
-              </figcaption>
-            </figure>
-          </details>
           <h3 class="subhead">Key findings</h3>
           <div class="grid2">
             <article class="card">
@@ -3085,38 +2737,6 @@
               <p>Four CSV-derived learning curves and final accuracy tables are embedded on this page.</p>
             </div>
             <a href="#integration">View results ↑</a>
-          </div>
-          <h3 class="subhead">Selected references</h3>
-          <ol class="references">
-            <li>
-              McMahan et al. (2017). Communication-Efficient Learning of Deep Networks from
-              Decentralized Data (FedAvg). <a href="https://arxiv.org/abs/1602.05629">Paper</a>
-            </li>
-            <li>
-              Li et al. (2020). Federated Optimization in Heterogeneous Networks (FedProx).
-              <a href="https://arxiv.org/abs/1812.06127">Paper</a>
-            </li>
-            <li>
-              Collins et al. (2021). Exploiting Shared Representations for Personalized Federated
-              Learning (FedRep). <a href="https://arxiv.org/abs/2102.07078">Paper</a>
-            </li>
-            <li>
-              Diao et al. (2021). HeteroFL: Computation and Communication Efficient Federated
-              Learning for Heterogeneous Clients.
-              <a href="https://arxiv.org/abs/2010.01264">Paper</a>
-            </li>
-            <li>LeCun et al. (1989). Optimal Brain Damage.</li>
-            <li>
-              Martens and Grosse (2015). Optimizing Neural Networks with Kronecker-factored
-              Approximate Curvature. <a href="https://arxiv.org/abs/1503.05671">Paper</a>
-            </li>
-            <li>
-              He et al. (2016). Deep Residual Learning for Image Recognition.
-              <a href="https://arxiv.org/abs/1512.03385">Paper</a>
-            </li>
-          </ol>
-          <p class="note">The final thesis contains the complete bibliography.</p>
-        </div>
       </section>
     </main>
     <footer>
@@ -3161,20 +2781,15 @@
       addEventListener('scroll', scrollState, { passive: true });
       addEventListener('resize', scrollState);
       scrollState();
-      // Display the actual image when it loads; otherwise retain its labeled space.
-      document.querySelectorAll('.thesis-figure').forEach(figure => {
-        const img = figure.querySelector('img');
-        const placeholder = figure.querySelector('.figure-placeholder');
-
-        function updateFigure() {
-          const loaded = img.complete && img.naturalWidth > 0;
-          figure.classList.toggle('loaded', loaded);
-          placeholder.hidden = loaded;
-        }
-
-        img.addEventListener('load', updateFigure);
-        img.addEventListener('error', updateFigure);
-        updateFigure();
+      // Optional original figures appear only when the corresponding local files exist.
+      document.querySelectorAll('img[data-local-src]').forEach(img => {
+        img.addEventListener('load', () => {
+          img.closest('figure').hidden = false;
+        });
+        img.addEventListener('error', () => {
+          img.closest('figure').hidden = true;
+        });
+        img.src = img.dataset.localSrc;
       });
       const DATA = {
         "03-10": {
