@@ -1009,52 +1009,9 @@
             each communication round, the server assigns only the heads associated with a client’s
             local class set, together with the feature extractor.
           </p>
-          <figure class="diagram">
-            <svg viewBox="0 0 720 235" role="img" aria-labelledby="cao-diagram-title">
-              <title id="cao-diagram-title">CAO: shared feature extractor and independent heads sent to clients with different class sets and aggregated by class</title>
-              <defs>
-                <marker id="arr1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-                  <path d="M0 0 L6 3 L0 6Z" fill="#905f3c"/>
-                </marker>
-              </defs>
-              <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1c1a">
-                <rect x="230" y="8" width="260" height="72" rx="4" fill="#efebe3" stroke="#d8d2c8"/>
-                <text x="360" y="28" text-anchor="middle" font-weight="700">Global model · server</text>
-                <rect x="247" y="38" width="98" height="27" rx="3" fill="#e1d4c3"/>
-                <text x="296" y="56" text-anchor="middle" font-size="11">Backbone</text>
-                <rect x="356" y="38" width="31" height="27" rx="3" fill="#c6d8e0"/>
-                <text x="371" y="56" text-anchor="middle">1</text>
-                <rect x="395" y="38" width="31" height="27" rx="3" fill="#e9c6a8"/>
-                <text x="410" y="56" text-anchor="middle">2</text>
-                <rect x="434" y="38" width="31" height="27" rx="3" fill="#cbd8bd"/>
-                <text x="449" y="56" text-anchor="middle">3</text>
-                <path d="M320 81 L185 133" stroke="#905f3c" fill="none" marker-end="url(#arr1)"/>
-                <path d="M400 81 L535 133" stroke="#905f3c" fill="none" marker-end="url(#arr1)"/>
-                <path d="M225 133 L343 83" stroke="#8d8982" stroke-dasharray="4 4" fill="none" marker-end="url(#arr1)"/>
-                <path d="M495 133 L377 83" stroke="#8d8982" stroke-dasharray="4 4" fill="none" marker-end="url(#arr1)"/>
-                <text x="360" y="113" text-anchor="middle" font-size="11" fill="#625e58">Select heads / aggregate by class</text>
-                <rect x="50" y="139" width="260" height="84" rx="4" fill="#faf8f3" stroke="#d8d2c8"/>
-                <text x="180" y="160" text-anchor="middle" font-weight="700">Client A · Classes 1, 2</text>
-                <rect x="69" y="174" width="112" height="30" rx="3" fill="#e1d4c3"/>
-                <text x="125" y="194" text-anchor="middle" font-size="11">Backbone</text>
-                <rect x="195" y="174" width="40" height="30" rx="3" fill="#c6d8e0"/>
-                <text x="215" y="194" text-anchor="middle">1</text>
-                <rect x="243" y="174" width="40" height="30" rx="3" fill="#e9c6a8"/>
-                <text x="263" y="194" text-anchor="middle">2</text>
-                <rect x="410" y="139" width="260" height="84" rx="4" fill="#faf8f3" stroke="#d8d2c8"/>
-                <text x="540" y="160" text-anchor="middle" font-weight="700">Client B · Classes 2, 3</text>
-                <rect x="429" y="174" width="112" height="30" rx="3" fill="#e1d4c3"/>
-                <text x="485" y="194" text-anchor="middle" font-size="11">Backbone</text>
-                <rect x="555" y="174" width="40" height="30" rx="3" fill="#e9c6a8"/>
-                <text x="575" y="194" text-anchor="middle">2</text>
-                <rect x="603" y="174" width="40" height="30" rx="3" fill="#cbd8bd"/>
-                <text x="623" y="194" text-anchor="middle">3</text>
-              </g>
-            </svg>
-            <figcaption>
-              Illustrative class-aware training and aggregation. The backbone is shared; each client
-              trains only its available heads. Class 2 receives updates from both clients.
-            </figcaption>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/cao_overview.png" alt="Original thesis figure: Overview of CAO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAO.</figcaption>
           </figure>
           <div class="method-flow">
             <article class="flow-step">
@@ -1087,10 +1044,6 @@
             n<sub>k</sub> is the local sample count. Independent heads also allow new classes to be
             added without restructuring existing heads.
           </p>
-          <figure class="optional-figure" hidden>
-            <img data-local-src="figure/cao_overview.png" alt="Original thesis figure: Overview of CAO." loading="lazy">
-            <figcaption class="figure-caption">Original thesis figure: Overview of CAO.</figcaption>
-          </figure>
           <h3 class="subhead">Experimental setup</h3>
           <article class="card">
             <h3>Extreme label heterogeneity</h3>
@@ -1582,6 +1535,10 @@
             representation is used for parameter importance estimation and second-order local
             optimization.
           </p>
+          <figure class="optional-figure" hidden>
+            <img data-local-src="figure/overview.png" alt="Original thesis figure: Overview of CAPO." loading="lazy">
+            <figcaption class="figure-caption">Original thesis figure: Overview of CAPO.</figcaption>
+          </figure>
           <div class="method-flow">
             <article class="flow-step">
               <span class="kicker">Step 01</span>
@@ -1638,10 +1595,6 @@
             the classifier. Channel permutation symmetries enable small surrogate matrices and
             compact factors, avoiding explicit construction of the full Hessian.
           </p>
-          <figure class="optional-figure" hidden>
-            <img data-local-src="figure/overview.png" alt="Original thesis figure: Overview of CAPO." loading="lazy">
-            <figcaption class="figure-caption">Original thesis figure: Overview of CAPO.</figcaption>
-          </figure>
           <figure class="optional-figure" hidden>
             <img data-local-src="figure/symo_explain.png" alt="Weight space symmetry and orbit averaging." loading="lazy">
             <figcaption class="figure-caption">Weight space symmetry and orbit averaging.</figcaption>
